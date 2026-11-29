@@ -91,7 +91,7 @@ curl -X POST \
 | Parameter | Typ | Erforderlich | Beschreibung |
 | --- | --- | --- | --- |
 | `name` | string | Ja | Name der Leistung (max. 80 Zeichen). |
-| `durationMin` | integer | Ja | Dauer in Minuten (5–720). |
+| `durationMin` | integer | Ja | Dauer in Minuten, 5 bis 720 in 5er-Schritten. Andere Werte liefern `400`. Eine gespeicherte Dauer außerhalb des Schritts bleibt gültig, solange du sie nicht änderst. |
 | `price` | number | Nein | Preis in R$. Weglassen oder `null` senden für kostenlos. |
 | `description` | string | Nein | Kurze Beschreibung (max. 300 Zeichen). |
 | `color` | string | Nein | Hex-Farbe für den Kalender, z. B. `#2f80ed`. |
@@ -485,6 +485,8 @@ curl -X GET \
       { "startAt": "2026-07-21T12:00:00.000Z" },
       { "startAt": "2026-07-21T12:45:00.000Z" }
     ],
+    "durationMin": 45,
+    "sumMin": 45,
     "charge": {
       "mode": "deposit",
       "amountDueCents": 5000,
@@ -507,6 +509,18 @@ Wenn für die Leistung eine Online-Bezahlung konfiguriert ist, beschreibt
 `full`), `amountDueCents` (der bei der Buchung fällige Betrag, in Cent),
 `totalCents` (der volle Preis der Leistung, in Cent) und `currency`. Ohne
 eingerichtete Bezahlung ist `mode` `none` und die Beträge sind `0`.
+
+`durationMin` ist die Zeit, die für den ganzen Warenkorb reserviert wird, und
+`sumMin` die einfache Summe der Leistungen. Sie unterscheiden sich, wenn eine
+[Regel für Leistungen, die zusammen gemacht werden](/de/scheduling/calendar-optimization#leistungen-die-zusammen-gemacht-werden)
+oder ein Kombi mit genau denselben Leistungen greift.
+
+Nutzt das Geschäft die Zeit zwischen Terminen, liegen manche `slots` außerhalb
+des Rasters (zum Beispiel 11:15, direkt nach einem Termin, der dann endet).
+Biete sie genau so an, wie sie kommen. Die Einstellung ist `agenda.fit` in
+[`PATCH /v1/store`](/de/api-reference/store): `contiguous` (boolean) und
+`bufferUseMin` (`0`, `5`, `10` oder `15`). Siehe
+[Kalender besser nutzen](/de/scheduling/calendar-optimization).
 
 ## Termine
 
@@ -563,6 +577,13 @@ curl -X GET \
 }
 ```
 
+`durationMin` ist die eigene Dauer des Termins (`endAt` minus `startAt`) und
+kann vom Standard der Leistungen abweichen, wenn sie angepasst wurde. `items`
+listet jede Leistung eines Termins mit mehreren Leistungen (`offeringId`,
+`name`, `price`, `durationMin`, `bufferAfterMin`) und ist bei einer einzelnen
+Leistung leer; `itemOfferingIds` enthält die IDs aller Leistungen; `bufferMin`
+ist der Puffer nach dem Termin (`null` bei älteren Terminen).
+
 ### Termin anlegen
 
 ```
@@ -598,6 +619,9 @@ curl -X POST \
 | `notes` | string | Nein | Interne Anmerkungen (max. 500 Zeichen). |
 | `leadId` | string | Nein | Verknüpft den Termin mit einem bestehenden Kunden (Lead), statt einen doppelten Datensatz anzulegen. |
 | `staffId` | string | Nein | Das Teammitglied, das den Termin übernimmt (Team-Modus). Wird im Solo-/Pool-Modus ignoriert. |
+| `extraOfferingIds` | array of string | Nein | Bis zu 3 weitere Leistungen, die mit `offeringId` zusammen gebucht werden (4 insgesamt). |
+| `durationMin` | integer | Nein | Eigene Dauer des Termins in Minuten, 5 bis 720 in 5er-Schritten. Weglassen, um den Standard der Leistungen zu nutzen. Die Zeit muss trotzdem passen. |
+| `bufferOff` | boolean | Nein | `true` bucht diesen Termin ohne Puffer danach. |
 
 #### Antwort
 
@@ -661,6 +685,8 @@ POST /v1/agenda/appointments/{id}/reschedule
 Verschiebt einen Termin auf eine neue Startzeit und benachrichtigt den Besucher
 mit der aktualisierten Uhrzeit (und einem neuen Meet-Link, wenn die Leistung einen
 verwendet).
+
+Der Termin behält seine Dauer und seinen Puffer. Nur die Zeit (und im Team-Modus der Mitarbeiter) ändert sich.
 
 #### Anfrage
 

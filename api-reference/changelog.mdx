@@ -7,6 +7,33 @@ description: "Changes to the public API and to MCP that matter to integrators."
 This page lists the changes to the API contract and to the MCP tools that can
 affect an integration. Each entry says what changed and what to do.
 
+<Update label="November 2026" description="Several services per booking and the time between appointments" tags={["API", "MCP"]}>
+
+### New
+
+- **`POST /v1/agenda/appointments`** accepts `extraOfferingIds` (up to 3 more
+  services), `durationMin` (the appointment's own duration) and `bufferOff`.
+- **`GET /v1/agenda/availability`** and `get_agenda_availability` return
+  `durationMin` (time reserved for the cart) and `sumMin` (plain sum). Times can
+  be off the grid when the store uses the time between appointments: offer them
+  as returned.
+- **`agenda.fit`** in `PATCH /v1/store` and `fit` in `configure_agenda`:
+  `contiguous` and `bufferUseMin`. See
+  [Making the most of the calendar](/scheduling/calendar-optimization).
+- **`GET /v1/agenda/appointments`** returns `items`, `itemOfferingIds` and
+  `bufferMin`, and `durationMin` is now the appointment's own duration.
+
+### Changed
+
+- **Service durations in steps of 5:** `durationMin` on
+  `POST`/`PATCH /v1/agenda/offerings` and `manage_offering` must be a multiple
+  of 5 (5 to 720), or the request returns `400`. A stored duration outside the
+  step stays valid until it changes.
+- **Rescheduling keeps the duration:** a rescheduled appointment keeps its own
+  duration and buffer instead of taking the service's current ones.
+
+</Update>
+
 <Update label="November 2026" description="Showcase order and the Qzee agenda" tags={["API"]}>
 
 ### Changed

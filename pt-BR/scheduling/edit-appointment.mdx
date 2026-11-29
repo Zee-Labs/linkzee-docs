@@ -1,0 +1,150 @@
+---
+title: Editar agendamento
+icon: pen-to-square
+description: "Troque serviços, duração, horário, profissional ou observação de um agendamento sem cancelar."
+---
+
+O cliente marcou um serviço e agora quer dois? O atendimento vai levar menos
+tempo do que o normal? Você acerta no próprio agendamento, sem cancelar e marcar
+de novo. Enquanto você edita, o Linkzee confere a agenda e diz se ainda cabe.
+
+## Abra a edição
+
+Na **Agenda**, toque no agendamento para ver os detalhes. Depois:
+
+- toque na linha do serviço (ela mostra **Alterar** à direita), ou
+- escolha **Editar agendamento** nas ações (**Serviços, horário e duração**).
+
+**Remarcar** abre a mesma tela, já no passo **Quando**.
+
+## O que dá para mudar
+
+| Parte | O que você faz |
+| --- | --- |
+| **Quando** | Escolha a data, o profissional e o horário. Os horários já consideram a duração do agendamento e ignoram o próprio agendamento. |
+| **Serviços** | Adicione em **+ Serviço** ou tire no ×. Até 4 serviços por agendamento. Com equipe, os serviços que o profissional não faz aparecem apagados. Se os serviços batem com um combo seu, o Linkzee oferece **Usar o combo**. |
+| **Duração** | Opções em volta da duração padrão, mais **Outro** para ajustar de 5 em 5 minutos (de 5 min a 12h). Quando você mexe, aparece **Voltar ao padrão**. |
+| **Valor** | O novo total e quanto falta pagar no local. |
+| **Observação** | Uma anotação interna sobre o atendimento. |
+
+A duração **padrão** é a soma dos serviços escolhidos. Quando existe uma
+[regra de serviços feitos juntos](/pt-BR/scheduling/calendar-optimization),
+a opção mostra esse tempo com **juntos** e uma linha como **Separados somam
+1h15**.
+
+## Veja se ainda cabe
+
+Enquanto você edita, uma linha embaixo da duração mostra o que vai acontecer:
+
+- **Cabe. O próximo cliente é às 10:00.**
+- **Vai até 10:15 e Rafael chega às 10:00.** Ao lado aparecem até duas
+  correções de um toque:
+  - **Fazer em 1h**: a maior duração que cabe antes do próximo atendimento.
+    Quando só o intervalo atrapalha, aparece **Manter 1h15, sem intervalo** ou
+    **Fazer em 1h, sem intervalo**.
+  - **Começar 08:45**: começa mais cedo, para terminar exatamente quando o
+    próximo começa. Quando não há espaço antes, aparece **Outro horário**.
+- **Fica fora do expediente.** Você ainda pode tocar em **Salvar mesmo assim**,
+  desde que não haja outro cliente naquele horário.
+- Quando algo impede a mudança, a linha diz o motivo. Com equipe, se o
+  profissional não faz um serviço que você adicionou, o Linkzee oferece passar o
+  agendamento para quem faz.
+
+O Linkzee nunca salva um agendamento em cima de outro.
+
+## Salve e avise o cliente
+
+Editar um agendamento é uma mudança que o cliente pode precisar saber. Por isso
+esta tela tem o próprio botão, em vez de salvar sozinha:
+
+<Steps>
+  <Step title="Confira o resumo">
+    O rodapé resume o que mudou e a que horas o atendimento termina.
+  </Step>
+  <Step title="Escolha se quer avisar">
+    Quando mudam os serviços ou o horário e o cliente tem e-mail, aparece a
+    chave **Avisar por e-mail**.
+  </Step>
+  <Step title="Salve">
+    Toque em **Salvar e avisar** (ou **Salvar alterações**). O agendamento muda
+    na agenda na hora.
+  </Step>
+</Steps>
+
+O e-mail mostra os serviços e o horário novos, com o link que o cliente usa para
+remarcar ou cancelar. Cliente sem e-mail, ou você desligou o aviso? Depois de
+salvar, os detalhes mostram **Enviar o novo horário**, que abre a sua própria
+mensagem para o cliente. Se o horário de início mudou, o lembrete e a
+confirmação recomeçam para o novo horário.
+
+Fechar a tela com alterações não salvas pergunta **Descartar as alterações?**.
+
+## O que muda em cada situação
+
+| Situação | O que dá para mudar |
+| --- | --- |
+| Agendamento futuro | Tudo. |
+| Em andamento (já começou) | Serviços, duração e observação. O horário e o profissional ficam travados. |
+| Já terminou, ainda em **A conferir** | Serviços e observação, para registrar um serviço feito na hora antes de dar baixa (o valor e a comissão acompanham). |
+| Concluído, não compareceu ou cancelado | Nada. A tela diz por quê. |
+
+Pagamentos e créditos trazem algumas regras:
+
+- **Pago online** (inteiro ou com sinal): você só pode **adicionar** serviços, e
+  o que entrar é pago no local. Para tirar um serviço pago, cancele o
+  agendamento com estorno.
+- **Aguardando o pagamento online do cliente**: os serviços não mudam até o
+  pagamento terminar. Duração e observação continuam livres.
+- Um serviço coberto por [pacote](/pt-BR/scheduling/packages) ou
+  [assinatura](/pt-BR/scheduling/subscription-plans) não pode sair. Os serviços que
+  você adiciona não usam créditos.
+
+## Corrija o telefone e o e-mail do cliente
+
+Digitou o número errado, ou o cliente trocou de e-mail? Corrija o telefone e o
+e-mail do cliente na mesma tela. Ao salvar, o Linkzee atualiza este
+agendamento, os próximos agendamentos desse cliente e o cadastro dele.
+
+Se o telefone já é de outro cliente da sua lista, o Linkzee avisa e não muda
+nada, para os dois cadastros continuarem separados. O Linkzee nunca junta
+clientes por você. Um agendamento online sempre fica com um e-mail, porque é
+para lá que vai o link da chamada.
+
+## Histórico de alterações
+
+Cada salvamento fica registrado. Nos detalhes do agendamento, **Alterações**
+(com a contagem) mostra quem mudou, quando e o quê: serviços, duração,
+intervalo, horário, profissional ou observação.
+
+## Sua equipe
+
+Quem da equipe tem a permissão **Remarcar e editar** (em
+[Equipe](/pt-BR/scheduling/team)) pode editar os próprios agendamentos. Passar
+um agendamento para outro profissional e **Salvar mesmo assim** fora do
+expediente ficam com você. O cliente continua remarcando e cancelando pelo
+próprio link, como antes.
+
+## Agende com vários serviços
+
+As mesmas partes estão no **Novo agendamento**:
+
+- Adicione mais serviços em **+ Serviço** (até 4). A duração começa no padrão
+  desse conjunto, e você ajusta com as mesmas opções.
+- Além dos horários em que tudo cabe, a lista mostra horários apertados com
+  contorno, como **09:00 · cabe 1h**. Um toque escolhe esse horário com a
+  duração que cabe.
+- Com **Agendar fora do horário** ligado, você escolhe qualquer início de 5 em
+  5 minutos.
+
+Quando você ajusta a duração de dois ou mais serviços, também pode ligar
+**Usar 1h sempre que marcarem esses serviços juntos**. Veja
+[Aproveitamento da agenda](/pt-BR/scheduling/calendar-optimization).
+
+<CardGroup cols={2}>
+  <Card title="Aproveitamento da agenda" icon="stopwatch" href="/pt-BR/scheduling/calendar-optimization">
+    Horários colados, uso do intervalo e serviços feitos juntos.
+  </Card>
+  <Card title="Remarcar e cancelar" icon="calendar-check" href="/pt-BR/scheduling/reschedule-cancel">
+    Mude o horário ou cancele, por você ou pelo cliente.
+  </Card>
+</CardGroup>

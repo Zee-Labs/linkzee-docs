@@ -21,7 +21,7 @@ tattoo session. For each service you set:
 | Field | What it does |
 | --- | --- |
 | **Name** | What the service is called (for example "Gel manicure"). |
-| **Duration** | How long the appointment lasts. |
+| **Duration** | How long the appointment lasts, in steps of 5 minutes (5 min to 12h). A duration saved earlier that isn't a multiple of 5 keeps working until you change it. |
 | **Price** | Optional — show it or leave it off. |
 | **Buffer** | Extra time reserved *after* the appointment, so you're never booked back-to-back. The time right after an appointment only shows on your page again once the buffer ends. |
 | **Color** | A color to tell your services apart at a glance. |
@@ -43,6 +43,10 @@ Visitors can also build their own bundle at booking time: after picking a
 service, they can **add another service** to the same visit — Linkzee sums the
 durations and finds a slot that fits everything (with a team, only
 professionals who do *all* the chosen services are offered).
+
+Do some services faster together? A
+[rule for services done together](/scheduling/calendar-optimization#services-done-together)
+reserves less time when they are booked together, without changing the price.
 
 ## Services menu on your page
 

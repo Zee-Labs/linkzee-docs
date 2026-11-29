@@ -1,0 +1,156 @@
+---
+title: Modifier un rendez-vous
+icon: pen-to-square
+description: "Changez les prestations, la durée, l'horaire, le professionnel ou la note d'un rendez-vous sans l'annuler."
+---
+
+Le client a réservé une prestation et en veut maintenant deux ? La visite prendra
+moins de temps que d'habitude ? Vous corrigez directement dans le rendez-vous,
+sans annuler ni réserver à nouveau. Pendant que vous modifiez, Linkzee vérifie
+l'agenda et vous dit si ça rentre encore.
+
+## Ouvrir la modification
+
+Dans **Agenda**, touchez le rendez-vous pour voir ses détails. Ensuite :
+
+- touchez la ligne de la prestation (elle affiche **Modifier** à droite), ou
+- choisissez **Modifier le rendez-vous** dans les actions (**Prestations,
+  horaire et durée**).
+
+**Reprogrammer** ouvre le même écran, directement à l'étape **Quand**.
+
+## Ce que vous pouvez changer
+
+| Partie | Ce que vous y faites |
+| --- | --- |
+| **Quand** | Choisissez la date, le professionnel et l'horaire. Les horaires tiennent déjà compte de la durée du rendez-vous et ignorent le rendez-vous lui-même. |
+| **Prestations** | Ajoutez avec **+ Prestation** ou retirez avec le ×. Jusqu'à 4 prestations par rendez-vous. Avec une équipe, les prestations que le professionnel ne propose pas apparaissent grisées. Si les prestations correspondent à l'un de vos combos, Linkzee propose **Utiliser le forfait**. |
+| **Durée** | Des choix autour de la durée standard, plus **Autre** pour l'ajuster par pas de 5 minutes (de 5 min à 12h). Dès que vous la changez, **Revenir au standard** apparaît. |
+| **Montant** | Le nouveau total et ce qu'il reste à payer sur place. |
+| **Note** | Une note interne sur la visite. |
+
+La durée **standard** est la somme des prestations choisies. Quand vous avez une
+[règle de prestations faites ensemble](/fr/scheduling/calendar-optimization#prestations-faites-ensemble),
+le choix affiche ce temps avec **ensemble** et une ligne comme **Séparément,
+elles totalisent 1h15**.
+
+## Voir si ça rentre encore
+
+Pendant la modification, une ligne sous la durée indique ce qui va se passer :
+
+- **Ça rentre. Le prochain client est à 10:00.**
+- **Va jusqu'à 10:15 et Rafael arrive à 10:00.** Jusqu'à deux corrections en un
+  toucher apparaissent à côté :
+  - **Faire en 1h** : la plus longue durée qui rentre avant le rendez-vous
+    suivant. Quand seule la pause gêne, vous voyez **Garder 1h15, sans pause**
+    ou **Faire en 1h, sans pause**.
+  - **Commencer à 08:45** : commence plus tôt, pour finir exactement quand le
+    suivant commence. S'il n'y a pas de place avant, vous voyez **Autre
+    horaire**.
+- **C'est en dehors des horaires d'ouverture.** Vous pouvez quand même toucher
+  **Enregistrer quand même**, tant qu'aucun autre client n'est réservé à cette
+  heure.
+- Quand quelque chose bloque le changement, la ligne dit pourquoi. Avec une
+  équipe, si le professionnel ne propose pas une prestation que vous avez
+  ajoutée, Linkzee propose de confier le rendez-vous à quelqu'un qui la propose.
+
+Linkzee n'enregistre jamais un rendez-vous par-dessus un autre.
+
+## Enregistrer et prévenir le client
+
+Modifier un rendez-vous est un changement que votre client doit peut-être
+connaître. Cet écran a donc son propre bouton, au lieu d'enregistrer tout seul :
+
+<Steps>
+  <Step title="Relisez le résumé">
+    Le bas de l'écran résume ce qui a changé et l'heure de fin du rendez-vous.
+  </Step>
+  <Step title="Choisissez de prévenir ou non">
+    Quand les prestations ou l'horaire changent et que le client a un e-mail,
+    l'interrupteur **Prévenir par e-mail** apparaît.
+  </Step>
+  <Step title="Enregistrez">
+    Touchez **Enregistrer et prévenir** (ou **Enregistrer les modifications**).
+    Le rendez-vous change dans l'agenda immédiatement.
+  </Step>
+</Steps>
+
+L'e-mail présente les nouvelles prestations et le nouvel horaire, avec le lien
+que le client utilise pour reprogrammer ou annuler. Client sans e-mail, ou vous
+avez désactivé l'avis ? Après l'enregistrement, les détails affichent **Envoyer
+le nouvel horaire**, qui ouvre votre propre message au client. Si l'heure de
+début a changé, le rappel et la confirmation repartent pour le nouvel horaire.
+
+Fermer l'écran avec des modifications non enregistrées demande **Abandonner les
+modifications ?**.
+
+## Ce qui change selon la situation
+
+| Situation | Ce que vous pouvez changer |
+| --- | --- |
+| Rendez-vous à venir | Tout. |
+| En cours (déjà commencé) | Prestations, durée et note. L'horaire et le professionnel sont verrouillés. |
+| Déjà terminé, encore dans **À vérifier** | Prestations et note, pour enregistrer une prestation ajoutée sur place avant de le valider (le montant et la commission suivent). |
+| Effectué, absent ou annulé | Rien. L'écran vous dit pourquoi. |
+
+Les paiements et les crédits ajoutent quelques règles :
+
+- **Payé en ligne** (en totalité ou un acompte) : vous pouvez seulement
+  **ajouter** des prestations, et ce que vous ajoutez se paie sur place. Pour
+  retirer une prestation payée, annulez le rendez-vous avec remboursement.
+- **En attente du paiement en ligne du client** : les prestations ne changent
+  pas tant que le paiement n'est pas terminé. La durée et la note, si.
+- Une prestation couverte par un [forfait de séances](/fr/scheduling/packages)
+  ou un [abonnement](/fr/scheduling/subscription-plans) ne peut pas être
+  retirée. Les prestations que vous ajoutez n'utilisent pas de crédits.
+
+## Corriger le téléphone et l'e-mail du client
+
+Numéro mal saisi, ou le client a changé d'e-mail ? Corrigez le téléphone et
+l'e-mail du client dans le même écran. À l'enregistrement, Linkzee met à jour ce
+rendez-vous, les prochains rendez-vous de ce client et sa fiche.
+
+Si le téléphone appartient déjà à un autre client de votre liste, Linkzee vous
+prévient et ne change rien, pour que les deux fiches restent séparées. Linkzee
+ne fusionne jamais des clients à votre place. Un rendez-vous en ligne garde
+toujours un e-mail, car c'est là qu'arrive le lien de l'appel.
+
+## Historique des modifications
+
+Chaque enregistrement est conservé. Dans les détails du rendez-vous,
+**Modifications** (avec le nombre) indique qui a modifié, quand et quoi :
+prestations, durée, pause, horaire, professionnel ou note.
+
+## Votre équipe
+
+Les membres de l'équipe qui ont l'autorisation **Déplacer et modifier** (dans
+[Équipe](/fr/scheduling/team)) peuvent modifier leurs propres rendez-vous.
+Confier un rendez-vous à un autre professionnel et **Enregistrer quand même** en
+dehors des horaires restent réservés à vous. Le client continue de reprogrammer
+et d'annuler depuis son propre lien, comme avant.
+
+## Réserver plusieurs prestations
+
+Les mêmes parties se trouvent dans **Nouvelle réservation** :
+
+- Ajoutez d'autres prestations avec **+ Prestation** (jusqu'à 4). La durée part
+  du standard de cet ensemble, et vous l'ajustez avec les mêmes choix.
+- En plus des horaires où tout rentre, la liste affiche des horaires serrés avec
+  un contour, comme **09:00 · rentre en 1h**. Un toucher choisit cet horaire avec
+  la durée qui rentre.
+- Avec **Réserver hors horaires** activé, vous choisissez n'importe quel début
+  par pas de 5 minutes.
+
+Quand vous ajustez la durée de deux prestations ou plus, vous pouvez aussi
+activer **Utiliser 1h chaque fois que ces prestations sont réservées
+ensemble**. Voir
+[Optimisation de l'agenda](/fr/scheduling/calendar-optimization#prestations-faites-ensemble).
+
+<CardGroup cols={2}>
+  <Card title="Optimisation de l'agenda" icon="stopwatch" href="/fr/scheduling/calendar-optimization">
+    Horaires enchaînés, utilisation de la pause et prestations faites ensemble.
+  </Card>
+  <Card title="Reprogrammer et annuler" icon="calendar-check" href="/fr/scheduling/reschedule-cancel">
+    Changez l'horaire ou annulez, vous ou le client.
+  </Card>
+</CardGroup>

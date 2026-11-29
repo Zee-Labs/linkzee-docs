@@ -7,6 +7,33 @@ description: "Mudanças na API pública e no MCP que importam para quem integra.
 Esta página lista as mudanças no contrato da API e nas ferramentas MCP que podem
 afetar uma integração. Cada entrada diz o que mudou e o que fazer.
 
+<Update label="Novembro de 2026" description="Vários serviços por agendamento e o tempo entre atendimentos" tags={["API", "MCP"]}>
+
+### Novidades
+
+- **`POST /v1/agenda/appointments`** aceita `extraOfferingIds` (até 3 serviços
+  a mais), `durationMin` (duração própria do agendamento) e `bufferOff`.
+- **`GET /v1/agenda/availability`** e `get_agenda_availability` retornam
+  `durationMin` (tempo reservado para o carrinho) e `sumMin` (soma simples). Os
+  horários podem vir fora da grade quando a loja aproveita o tempo entre
+  atendimentos: ofereça como vieram.
+- **`agenda.fit`** no `PATCH /v1/store` e `fit` no `configure_agenda`:
+  `contiguous` e `bufferUseMin`. Veja
+  [Aproveitamento da agenda](/pt-BR/scheduling/calendar-optimization).
+- **`GET /v1/agenda/appointments`** retorna `items`, `itemOfferingIds` e
+  `bufferMin`, e `durationMin` passa a ser a duração do próprio agendamento.
+
+### Mudanças
+
+- **Duração de serviço de 5 em 5:** o `durationMin` em
+  `POST`/`PATCH /v1/agenda/offerings` e no `manage_offering` precisa ser
+  múltiplo de 5 (5 a 720), senão o pedido retorna `400`. Uma duração gravada
+  fora do passo continua válida até mudar.
+- **Remarcar mantém a duração:** o agendamento remarcado mantém a própria
+  duração e o intervalo, em vez de pegar os atuais do serviço.
+
+</Update>
+
 <Update label="Novembro de 2026" description="Ordem da vitrine e a agenda do Qzee" tags={["API"]}>
 
 ### Mudanças

@@ -1,0 +1,122 @@
+---
+title: Optimisation de l'agenda
+icon: stopwatch
+description: "Proposez l'heure juste après chaque rendez-vous, utilisez une partie de la pause quand il manque peu et réservez moins de temps pour les prestations faites ensemble."
+---
+
+Des horaires sur une grille fixe laissent des trous. Un rendez-vous qui se
+termine à 11:15 fait que le prochain horaire proposé est 11:30, et un trou d'1h
+n'accepte pas des prestations qui totalisent 1h15, même si vous les faites
+ensemble en 1h. Ces options comblent ces trous.
+
+<Note>
+  Ces options sont déployées progressivement. Si vous ne les voyez pas encore
+  dans votre compte, elles arriveront bientôt.
+</Note>
+
+## Où les trouver
+
+Ouvrez **Agenda → Paramètres**. La carte **Optimisation de l'agenda** se trouve
+à côté de **Fréquence d'ouverture des créneaux**. Tout s'enregistre au fur et à
+mesure.
+
+## Utiliser le temps entre les rendez-vous
+
+Activez **Utiliser le temps entre les rendez-vous** et votre page de réservation
+propose aussi l'heure exacte à laquelle le rendez-vous précédent se termine : un
+rendez-vous qui se termine à 11:15 libère **11:15** pour le suivant, au lieu de
+11:30. Le début de chaque plage de travail est aussi proposé, comme 13:10 après
+un blocage qui se termine à cette heure.
+
+- Le client voit les horaires dans l'ordre, sans étiquette particulière.
+- Les horaires de la grille qui laisseraient juste après un trou trop court pour
+  n'importe laquelle de vos prestations disparaissent de la liste du client,
+  pour que personne ne choisisse 11:30 et ne recrée le trou.
+- Après un engagement de Google Agenda ou d'un
+  [agenda lié](/fr/scheduling/linked-calendars), l'heure est arrondie aux
+  15 minutes suivantes, pour que le client ne voie jamais quand un engagement
+  personnel se termine.
+- Vous et votre équipe pouvez réserver n'importe quel début par pas de
+  5 minutes.
+- Pour une personne avec un agenda lié, les horaires restent par pas de
+  15 minutes et l'utilisation de la pause (ci-dessous) ne s'applique pas.
+
+Vous voulez souffler entre deux clients ? Utilisez la **pause** de la prestation
+(dans [Services](/fr/scheduling/services)). L'horaire suivant n'ouvre qu'une
+fois la pause terminée.
+
+Les nouveaux comptes démarrent avec cette option activée. Sur un compte qui
+existait déjà, elle démarre désactivée, et l'onglet **Aujourd'hui** affiche une
+fois la carte **Utilisez le temps entre les rendez-vous**, avec **Activer** et
+**Pas maintenant**. Vous pouvez la changer à tout moment dans les Paramètres.
+
+## Quand il manque peu pour que ça rentre, utiliser la pause
+
+**Quand il manque peu pour que ça rentre, utiliser la pause** propose **Non**,
+**5 min**, **10 min** ou **15 min**. Cela ne s'applique que lorsque la
+prestation elle-même rentre et que ce qui manque fait partie de la pause qui la
+suit.
+
+Exemple : une prestation de 55 min avec 10 min de pause, dans un trou d'1h. Avec
+**5 min** choisi, l'horaire est proposé et le rendez-vous garde 5 min de pause.
+
+- Personne n'attend et aucun autre rendez-vous ne bouge. Vous avez juste moins
+  de répit.
+- Le client n'est pas prévenu. Dans les détails du rendez-vous, vous voyez
+  **Pause réduite de 5 min**.
+- Aucun nouvel horaire n'est créé. Seuls s'ouvrent les horaires que la pause
+  bloquait.
+
+## Prestations faites ensemble
+
+Une règle qui dit : quand le client réserve ces prestations ensemble, réserver
+ce temps. Par exemple, deux prestations qui totalisent 1h15 séparément et que
+vous faites ensemble en 1h.
+
+- **Seul le temps change.** Prix, acompte, crédits de forfait et commission
+  restent par prestation. La pause reste la même.
+- Elle vaut pour les nouveaux rendez-vous, y compris ceux que les clients
+  réservent via votre lien. **Les rendez-vous déjà pris ne changent pas.**
+- Elle vaut pour tous les professionnels de votre équipe.
+- Un [combo](/fr/scheduling/services#combos) avec exactement les mêmes
+  prestations réserve déjà son propre temps, sans règle.
+
+Vous pouvez créer une règle de trois façons :
+
+<Steps>
+  <Step title="En modifiant ou en réservant">
+    Dans [Modifier le rendez-vous](/fr/scheduling/edit-appointment) ou dans
+    **Nouvelle réservation**, ajustez la durée de deux prestations ou plus et
+    activez **Utiliser 1h chaque fois que ces prestations sont réservées
+    ensemble**.
+  </Step>
+  <Step title="À la main">
+    Dans **Agenda → Services**, ouvrez **Prestations faites ensemble** et
+    touchez **Nouvelle règle**. Choisissez de 2 à 4 prestations et le **Temps
+    réservé quand elles sont prises ensemble** : par pas de 5 minutes et plus
+    court que la somme.
+  </Step>
+  <Step title="À partir d'une suggestion">
+    Quand vous ajustez les mêmes prestations à la même durée dans 3 rendez-vous
+    en 90 jours, Linkzee suggère la règle dans les détails du rendez-vous et
+    dans **Services**. Touchez **Toujours utiliser**, **Pas maintenant** (elle
+    revient après 3 de plus) ou **Ne plus suggérer pour ces prestations**.
+  </Step>
+</Steps>
+
+Dans la liste, chaque règle affiche son temps avec **ensemble** et ce que les
+prestations totalisent séparément. Supprimez une règle et l'agenda additionne de
+nouveau le temps de chaque prestation. Si une prestation de la règle est mise en
+pause ou supprimée, la règle ne s'applique plus et affiche **Une prestation de
+cette règle n'est plus active**.
+
+Seul le propriétaire du compte crée et modifie ces règles et ces paramètres.
+
+<CardGroup cols={2}>
+  <Card title="Modifier un rendez-vous" icon="pen-to-square" href="/fr/scheduling/edit-appointment">
+    Changez prestations, durée et horaire sans annuler.
+  </Card>
+  <Card title="Horaires d'ouverture" icon="clock" href="/fr/scheduling/business-hours">
+    La fréquence des créneaux et les règles de réservation.
+  </Card>
+</CardGroup>

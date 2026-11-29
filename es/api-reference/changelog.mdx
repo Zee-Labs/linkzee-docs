@@ -7,6 +7,33 @@ description: "Cambios en la API pública y en MCP que importan a quienes integra
 Esta página lista los cambios en el contrato de la API y en las herramientas MCP que
 pueden afectar una integración. Cada entrada indica qué cambió y qué hacer.
 
+<Update label="Noviembre de 2026" description="Varios servicios por cita y el tiempo entre citas" tags={["API", "MCP"]}>
+
+### Novedades
+
+- **`POST /v1/agenda/appointments`** acepta `extraOfferingIds` (hasta 3
+  servicios más), `durationMin` (duración propia de la cita) y `bufferOff`.
+- **`GET /v1/agenda/availability`** y `get_agenda_availability` devuelven
+  `durationMin` (tiempo reservado para el carrito) y `sumMin` (suma simple). Los
+  horarios pueden quedar fuera de la grilla cuando el negocio aprovecha el
+  tiempo entre citas: ofrécelos tal como llegan.
+- **`agenda.fit`** en `PATCH /v1/store` y `fit` en `configure_agenda`:
+  `contiguous` y `bufferUseMin`. Mira
+  [Aprovechamiento de la agenda](/es/scheduling/calendar-optimization).
+- **`GET /v1/agenda/appointments`** devuelve `items`, `itemOfferingIds` y
+  `bufferMin`, y `durationMin` ahora es la duración de la propia cita.
+
+### Cambios
+
+- **Duración de servicio de 5 en 5:** `durationMin` en
+  `POST`/`PATCH /v1/agenda/offerings` y en `manage_offering` tiene que ser
+  múltiplo de 5 (5 a 720), o la solicitud devuelve `400`. Una duración guardada
+  fuera del paso sigue siendo válida hasta que cambie.
+- **Reprogramar mantiene la duración:** la cita reprogramada conserva su propia
+  duración y su intervalo, en vez de tomar los actuales del servicio.
+
+</Update>
+
 <Update label="Noviembre de 2026" description="Orden del catálogo y la agenda de Qzee" tags={["API"]}>
 
 ### Cambios

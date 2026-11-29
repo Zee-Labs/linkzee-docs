@@ -8,6 +8,33 @@ Diese Seite listet die Änderungen am API-Vertrag und an den MCP-Tools auf, die
 sich auf eine Integration auswirken können. Jeder Eintrag sagt, was sich
 geändert hat und was zu tun ist.
 
+<Update label="November 2026" description="Mehrere Leistungen pro Termin und die Zeit zwischen Terminen" tags={["API", "MCP"]}>
+
+### Neu
+
+- **`POST /v1/agenda/appointments`** akzeptiert `extraOfferingIds` (bis zu 3
+  weitere Leistungen), `durationMin` (eigene Dauer des Termins) und `bufferOff`.
+- **`GET /v1/agenda/availability`** und `get_agenda_availability` liefern
+  `durationMin` (für den Warenkorb reservierte Zeit) und `sumMin` (einfache
+  Summe). Zeiten können außerhalb des Rasters liegen, wenn das Geschäft die
+  Zeit zwischen Terminen nutzt: Biete sie so an, wie sie kommen.
+- **`agenda.fit`** in `PATCH /v1/store` und `fit` in `configure_agenda`:
+  `contiguous` und `bufferUseMin`. Siehe
+  [Kalender besser nutzen](/de/scheduling/calendar-optimization).
+- **`GET /v1/agenda/appointments`** liefert `items`, `itemOfferingIds` und
+  `bufferMin`, und `durationMin` ist jetzt die eigene Dauer des Termins.
+
+### Geändert
+
+- **Dauer von Leistungen in 5er-Schritten:** `durationMin` in
+  `POST`/`PATCH /v1/agenda/offerings` und `manage_offering` muss ein Vielfaches
+  von 5 sein (5 bis 720), sonst liefert die Anfrage `400`. Eine gespeicherte
+  Dauer außerhalb des Schritts bleibt gültig, bis sie sich ändert.
+- **Verschieben behält die Dauer:** Ein verschobener Termin behält seine eigene
+  Dauer und seinen Puffer, statt die aktuellen der Leistung zu übernehmen.
+
+</Update>
+
 <Update label="November 2026" description="Reihenfolge im Schaufenster und der Qzee-Kalender" tags={["API"]}>
 
 ### Geändert

@@ -88,7 +88,7 @@ curl -X POST \
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | string | Yes | Service name (max 80 characters). |
-| `durationMin` | integer | Yes | Duration in minutes (5–720). |
+| `durationMin` | integer | Yes | Duration in minutes, 5 to 720 in steps of 5. Other values return `400`. A stored duration outside the step stays valid while you don't change it. |
 | `price` | number | No | Price in R$. Omit or send `null` for free. |
 | `description` | string | No | Short description (max 300 characters). |
 | `color` | string | No | Hex color for the calendar, e.g. `#2f80ed`. |
@@ -477,6 +477,8 @@ curl -X GET \
       { "startAt": "2026-07-21T12:00:00.000Z" },
       { "startAt": "2026-07-21T12:45:00.000Z" }
     ],
+    "durationMin": 45,
+    "sumMin": 45,
     "charge": {
       "mode": "deposit",
       "amountDueCents": 5000,
@@ -498,6 +500,18 @@ visitor pays when booking: `mode` (`none`, `deposit` or `full`),
 `amountDueCents` (the amount due at booking time, in cents), `totalCents`
 (the full service price, in cents) and `currency`. With no charging set up,
 `mode` is `none` and the amounts are `0`.
+
+`durationMin` is the time reserved for the whole cart and `sumMin` the plain
+sum of the services. They differ when a
+[rule for services done together](/scheduling/calendar-optimization#services-done-together)
+or a combo with exactly the same services applies.
+
+When the business uses the time between appointments, some `slots` are off the
+grid (for example 11:15, right after an appointment that ends then). Offer them
+exactly as returned. The setting is `agenda.fit` in
+[`PATCH /v1/store`](/api-reference/store): `contiguous` (boolean) and
+`bufferUseMin` (`0`, `5`, `10` or `15`). See
+[Making the most of the calendar](/scheduling/calendar-optimization).
 
 ## Appointments
 
@@ -554,6 +568,13 @@ curl -X GET \
 }
 ```
 
+`durationMin` is the appointment's own duration (`endAt` minus `startAt`),
+which can differ from the services' standard when it was adjusted. `items`
+lists each service of an appointment with several services (`offeringId`,
+`name`, `price`, `durationMin`, `bufferAfterMin`) and is empty for a single
+service; `itemOfferingIds` has the IDs of all its services; `bufferMin` is the
+buffer kept after the appointment (`null` on older appointments).
+
 ### Create an appointment
 
 ```
@@ -589,6 +610,9 @@ curl -X POST \
 | `notes` | string | No | Internal notes (max 500 characters). |
 | `leadId` | string | No | Link the appointment to an existing client (lead) instead of creating a duplicate record. |
 | `staffId` | string | No | The staff member who will handle the appointment (team mode). Ignored in solo/pool mode. |
+| `extraOfferingIds` | array of string | No | Up to 3 more services booked together with `offeringId` (4 in total). |
+| `durationMin` | integer | No | The appointment's own duration in minutes, 5 to 720 in steps of 5. Omit it to use the standard for the services. The slot must still fit. |
+| `bufferOff` | boolean | No | `true` books this appointment with no buffer after it. |
 
 #### Response
 
@@ -651,6 +675,8 @@ POST /v1/agenda/appointments/{id}/reschedule
 
 Moves an appointment to a new start time and notifies the visitor with the
 updated time (and a fresh Meet link, when the service uses one).
+
+The appointment keeps its duration and buffer. Only the time (and, in team mode, the staff member) changes.
 
 #### Request
 

@@ -8,6 +8,33 @@ Cette page liste les changements du contrat de l'API et des outils MCP qui peuve
 affecter une intégration. Chaque entrée indique ce qui a changé et ce qu'il faut
 faire.
 
+<Update label="Novembre 2026" description="Plusieurs services par rendez-vous et le temps entre les rendez-vous" tags={["API", "MCP"]}>
+
+### Nouveautés
+
+- **`POST /v1/agenda/appointments`** accepte `extraOfferingIds` (jusqu'à 3
+  services de plus), `durationMin` (durée propre du rendez-vous) et `bufferOff`.
+- **`GET /v1/agenda/availability`** et `get_agenda_availability` renvoient
+  `durationMin` (temps réservé pour le panier) et `sumMin` (simple somme). Des
+  horaires peuvent être hors grille quand l'établissement utilise le temps
+  entre les rendez-vous : proposez-les tels quels.
+- **`agenda.fit`** dans `PATCH /v1/store` et `fit` dans `configure_agenda` :
+  `contiguous` et `bufferUseMin`. Voir
+  [Optimisation de l'agenda](/fr/scheduling/calendar-optimization).
+- **`GET /v1/agenda/appointments`** renvoie `items`, `itemOfferingIds` et
+  `bufferMin`, et `durationMin` est désormais la durée propre du rendez-vous.
+
+### Modifications
+
+- **Durées de service par pas de 5 :** `durationMin` dans
+  `POST`/`PATCH /v1/agenda/offerings` et `manage_offering` doit être un multiple
+  de 5 (5 à 720), sinon la requête renvoie `400`. Une durée enregistrée hors du
+  pas reste valable jusqu'à ce qu'elle change.
+- **Reprogrammer garde la durée :** un rendez-vous reprogrammé garde sa propre
+  durée et sa pause au lieu de reprendre celles du service.
+
+</Update>
+
 <Update label="Novembre 2026" description="Ordre de la vitrine et agenda Qzee" tags={["API"]}>
 
 ### Modifications
