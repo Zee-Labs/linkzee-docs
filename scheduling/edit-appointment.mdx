@@ -1,0 +1,150 @@
+---
+title: Edit an appointment
+icon: pen-to-square
+description: "Change the services, duration, time, professional or note of a booking without cancelling it."
+---
+
+A client booked one service and now wants two? The visit will take less time
+than usual? You fix it right in the appointment, without cancelling and booking
+again. Linkzee checks the calendar while you edit and tells you if it still fits.
+
+## Open the edit screen
+
+In **Scheduling**, tap the appointment to see its details. Then:
+
+- tap the service line (it shows **Change** on the right), or
+- pick **Edit appointment** in the actions (**Services, time and duration**).
+
+**Reschedule** opens the same screen, already on the **When** step.
+
+## What you can change
+
+| Section | What you do there |
+| --- | --- |
+| **When** | Pick the date, the professional and the time. The times listed already account for the appointment's duration and ignore the appointment itself. |
+| **Services** | Add with **+ Service** or remove with the ×. Up to 4 services per appointment. With a team, services the professional doesn't offer show dimmed. If the services match one of your combos, Linkzee offers **Use the combo**. |
+| **Duration** | Chips around the standard duration, plus **Other** to set it in steps of 5 minutes (5 min to 12h). Once you change it, **Back to standard** appears. |
+| **Amount** | The new total and what is left to pay on site. |
+| **Note** | An internal note about the visit. |
+
+The **standard** duration is the time of the chosen services added up. When you
+have a [rule for services done together](/scheduling/calendar-optimization#services-done-together),
+the chip shows that time with **together** and a line such as **Separately they
+add up to 1h 15m**.
+
+## See if it still fits
+
+While you edit, a status line under the duration tells you what will happen:
+
+- **It fits. The next client is at 10:00.**
+- **Runs until 10:15 and Rafael arrives at 10:00.** Up to two one-tap fixes
+  appear next to it:
+  - **Do it in 1h**: the longest duration that fits before the next
+    appointment. When only the buffer is in the way, it reads **Keep 1h 15m, no
+    buffer** or **Do it in 1h, no buffer**.
+  - **Start at 8:45**: starts earlier, so it ends exactly when the next
+    appointment begins. When there is no room before, you see **Another time**.
+- **This is outside working hours.** You can still tap **Save anyway**, as long
+  as no other client is booked at that time.
+- When something blocks the change, the line says why. With a team, if the
+  professional doesn't offer a service you added, Linkzee offers to move the
+  appointment to someone who does.
+
+Linkzee never saves an appointment on top of another one.
+
+## Save and notify the client
+
+Editing an appointment is a change your client may need to know about, so this
+screen has its own button instead of saving on its own:
+
+<Steps>
+  <Step title="Review the summary">
+    The bottom of the screen sums up what changed and when the appointment ends.
+  </Step>
+  <Step title="Choose whether to notify">
+    When the services or the time change and the client has an email, the
+    **Notify by email** switch appears.
+  </Step>
+  <Step title="Save">
+    Tap **Save and notify** (or **Save changes**). The appointment updates on
+    the calendar right away.
+  </Step>
+</Steps>
+
+The email shows the new services and time, with the link the client uses to
+reschedule or cancel. Client without an email, or you turned the notice off?
+After saving, the details show **Send the new time**, which opens your own
+message to the client. If the start time changed, the reminder and the
+confirmation start over for the new time.
+
+Closing the screen with unsaved changes asks **Discard the changes?**.
+
+## What can change in each situation
+
+| Situation | What you can change |
+| --- | --- |
+| Upcoming appointment | Everything. |
+| In progress (already started) | Services, duration and note. The time and the professional are locked. |
+| Already ended, still in **To review** | Services and note, so you can record a service added on the spot before marking it done (the value and the commission follow). |
+| Done, no-show or cancelled | Nothing. The screen tells you why. |
+
+Payments and credits add a few rules:
+
+- **Paid online** (in full or a deposit): you can only **add** services, and
+  what you add is paid on site. To remove a paid service, cancel the appointment
+  with a refund.
+- **Waiting for the client's online payment**: services can't change until the
+  payment finishes. Duration and note still can.
+- A service covered by a [package](/scheduling/packages) or a
+  [plan](/scheduling/subscription-plans) can't be removed. Services you add
+  don't use credits.
+
+## Correct the client's phone and email
+
+Typed the number wrong, or the client changed email? Fix the client's phone and
+email in the same screen. Saving updates this appointment, the client's other
+upcoming appointments and the client record.
+
+If the phone already belongs to another client on your list, Linkzee warns you
+and changes nothing, so the two records stay apart. Linkzee never merges clients
+for you. An online appointment always keeps an email, since that is where the
+call link goes.
+
+## Changes history
+
+Every save is recorded. In the appointment details, **Changes** (with the
+count) lists who changed it, when, and what: services, duration, buffer, time,
+professional or note.
+
+## Your team
+
+Team members with the **Reschedule and edit** permission (in
+[Team](/scheduling/team)) can edit their own appointments. Moving an
+appointment to another professional and **Save anyway** outside working hours
+stay with you. Clients keep rescheduling and cancelling from their own link, as
+before.
+
+## Book with several services
+
+The same blocks are in **New appointment**:
+
+- Add more services with **+ Service** (up to 4). The duration starts at the
+  standard for that set, and you can change it with the same chips.
+- Besides the times where everything fits, the list shows tight times as
+  outlined chips, such as **9:00 · fits 1h**. One tap picks that time with the
+  duration that fits.
+- With **Book outside hours** on, you can pick any start time in steps of
+  5 minutes.
+
+When you change the duration of two or more services, you can also turn on
+**Use 1h whenever these services are booked together**. See
+[Making the most of the calendar](/scheduling/calendar-optimization#services-done-together).
+
+<CardGroup cols={2}>
+  <Card title="Making the most of the calendar" icon="stopwatch" href="/scheduling/calendar-optimization">
+    Back-to-back times, the buffer and services done together.
+  </Card>
+  <Card title="Reschedule & cancel" icon="calendar-check" href="/scheduling/reschedule-cancel">
+    Change the time or cancel, by you or the client.
+  </Card>
+</CardGroup>

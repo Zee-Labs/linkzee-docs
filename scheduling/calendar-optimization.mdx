@@ -1,0 +1,110 @@
+---
+title: Making the most of the calendar
+icon: stopwatch
+description: "Offer times right after each appointment, use part of the buffer when it almost fits, and book less time for services done together."
+---
+
+Times on a fixed grid leave gaps. An appointment that ends at 11:15 makes the
+next offered time 11:30, and a 1h gap doesn't take services that add up to
+1h 15m, even when you do them together in 1h. These options close those gaps.
+
+<Note>
+  These options are being released gradually. If you don't see them in your
+  account yet, they will show up soon.
+</Note>
+
+## Where to find it
+
+Open **Scheduling → Settings**. The **Making the most of the calendar** card
+sits next to the time step. Everything saves as you change it.
+
+## Use the time between appointments
+
+Turn on **Use the time between appointments** and your booking page also offers
+the exact time the previous appointment ends: an appointment that ends at 11:15
+frees **11:15** for the next one, instead of 11:30. The start of each working
+range is offered too, such as 13:10 after a block that ends then.
+
+- Clients see the times in order, with no special label.
+- Grid times that would leave a gap too short for any of your services right
+  after are hidden from clients, so nobody picks 11:30 and recreates the gap.
+- After a commitment from Google Calendar or from a
+  [linked calendar](/scheduling/linked-calendars), the time is rounded up to the
+  next 15 minutes, so clients never see when a personal commitment ends.
+- You and your team can book any start time in steps of 5 minutes.
+- For someone with a linked calendar, times stay on 15-minute marks and the
+  buffer option below doesn't apply.
+
+Want a breather between clients? Use the **buffer** of the service (in
+[Services](/scheduling/services)). The next time only opens once it ends.
+
+New businesses start with this on. On an existing business it starts off, and
+the **Today** tab shows a card once: **Use the time between appointments**, with
+**Turn on** and **Not now**. You can change it any time in Settings.
+
+## When it almost fits, use the buffer
+
+**When it almost fits, use the buffer** takes **No**, **5 min**, **10 min** or
+**15 min**. It only applies when the service itself fits and what is missing is
+part of the buffer after it.
+
+Example: a 55 min service with a 10 min buffer, in a 1h gap. With **5 min**
+chosen, the time is offered and the appointment keeps a 5 min buffer.
+
+- Nobody waits, and no other appointment moves. You just get a shorter
+  breather.
+- The client isn't told. In the appointment details you see **Buffer reduced by
+  5 min**.
+- It never creates new start times. It only opens times that the buffer was
+  blocking.
+
+## Services done together
+
+A rule that says: when a client books these services together, reserve this
+time. For example, two services that add up to 1h 15m on their own, done
+together in 1h.
+
+- **Only the time changes.** Price, deposit, package credits and commission stay
+  per service. The buffer stays the same.
+- It applies to new appointments, including the ones clients book from your
+  link. **Appointments already booked don't change.**
+- It applies to every professional on your team.
+- A [combo](/scheduling/services#combos) with exactly the same services
+  already reserves its own time, without a rule.
+
+You can create a rule in three ways:
+
+<Steps>
+  <Step title="While editing or booking">
+    In [Edit appointment](/scheduling/edit-appointment) or **New appointment**,
+    change the duration of two or more services and turn on **Use 1h whenever
+    these services are booked together**.
+  </Step>
+  <Step title="By hand">
+    In **Scheduling → Services**, open **Services done together** and tap
+    **New rule**. Pick 2 to 4 services and the **Time reserved when booked
+    together**: in steps of 5 minutes and shorter than the sum.
+  </Step>
+  <Step title="From a suggestion">
+    After you adjust the same services to the same duration in 3 appointments
+    within 90 days, Linkzee suggests the rule in the appointment details and in
+    **Services**. Tap **Always use it**, **Not now** (it comes back after 3 more)
+    or **Do not suggest for these services**.
+  </Step>
+</Steps>
+
+In the list, each rule shows its time with **together** and what the services
+add up to separately. Delete a rule and the calendar goes back to adding up each
+service. If a service in a rule is paused or deleted, the rule stops applying
+and shows **A service in this rule is no longer active**.
+
+Only the business owner creates and changes these rules and settings.
+
+<CardGroup cols={2}>
+  <Card title="Edit an appointment" icon="pen-to-square" href="/scheduling/edit-appointment">
+    Change services, duration and time without cancelling.
+  </Card>
+  <Card title="Business hours" icon="clock" href="/scheduling/business-hours">
+    The time step and the rules for how people book.
+  </Card>
+</CardGroup>

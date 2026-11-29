@@ -1,0 +1,116 @@
+---
+title: Aprovechamiento de la agenda
+icon: stopwatch
+description: "Ofrece la hora justo después de cada cita, usa parte del intervalo cuando falte poco y reserva menos tiempo para servicios hechos juntos."
+---
+
+Los horarios en una grilla fija dejan huecos. Una cita que termina a las 11:15
+hace que el próximo horario ofrecido sea 11:30, y un hueco de 1h no acepta
+servicios que suman 1h15, aunque los hagas juntos en 1h. Estas opciones cierran
+esos huecos.
+
+<Note>
+  Estas opciones se están liberando de a poco. Si todavía no aparecen en tu
+  cuenta, aparecerán pronto.
+</Note>
+
+## Dónde está
+
+Abre **Agenda → Configuración**. La tarjeta **Aprovechamiento de la agenda**
+está junto a **Cada cuánto se abren horarios**. Todo se guarda solo mientras lo
+cambias.
+
+## Aprovechar el tiempo entre citas
+
+Activa **Aprovechar el tiempo entre citas** y tu página de reservas también
+ofrece la hora exacta en que termina la cita anterior: una cita que termina a
+las 11:15 libera las **11:15** para la siguiente, en vez de las 11:30. También
+entra el inicio de cada franja de trabajo, como 13:10 después de un bloqueo que
+termina a esa hora.
+
+- El cliente ve los horarios en orden, sin ninguna etiqueta especial.
+- Los horarios de la grilla que dejarían justo después un hueco demasiado corto
+  para cualquiera de tus servicios desaparecen de la lista del cliente, para que
+  nadie elija 11:30 y vuelva a crear el hueco.
+- Después de un compromiso de Google Calendar o de una
+  [agenda vinculada](/es/scheduling/linked-calendars), la hora se redondea a los
+  próximos 15 minutos, para que el cliente nunca vea cuándo termina un
+  compromiso personal.
+- Tú y tu equipo pueden reservar cualquier inicio de 5 en 5 minutos.
+- Para quien tiene agenda vinculada, los horarios siguen de 15 en 15 minutos y
+  el uso del intervalo (abajo) no aplica.
+
+¿Quieres un respiro entre clientes? Usa el **intervalo** del servicio (en
+[Servicios](/es/scheduling/services)). El próximo horario solo se abre cuando
+termina.
+
+Los negocios nuevos empiezan con esto activado. En un negocio que ya existía
+empieza desactivado, y la pestaña **Hoy** muestra una vez la tarjeta **Aprovecha
+el tiempo entre citas**, con **Activar** y **Ahora no**. Puedes cambiarlo cuando
+quieras en Configuración.
+
+## Cuando falte poco para caber, usar el intervalo
+
+**Cuando falte poco para caber, usar el intervalo** tiene las opciones **No**,
+**5 min**, **10 min** y **15 min**. Solo aplica cuando el servicio cabe y lo que
+falta es parte del intervalo posterior.
+
+Ejemplo: un servicio de 55 min con 10 min de intervalo, en un hueco de 1h. Con
+**5 min** elegido, el horario se ofrece y la cita queda con 5 min de intervalo.
+
+- Nadie espera y ninguna otra cita se mueve. Solo te quedas con menos respiro.
+- No se avisa al cliente. En los detalles de la cita ves **Intervalo reducido
+  en 5 min**.
+- No crea horarios nuevos. Solo abre horarios que el intervalo estaba
+  bloqueando.
+
+## Servicios hechos juntos
+
+Una regla que dice: cuando el cliente reserve estos servicios juntos, reservar
+este tiempo. Por ejemplo, dos servicios que por separado suman 1h15 y que haces
+juntos en 1h.
+
+- **Solo cambia el tiempo.** Precio, anticipo, créditos de paquete y comisión
+  siguen por servicio. El intervalo sigue igual.
+- Aplica a las citas nuevas, también las que los clientes reservan por tu
+  enlace. **Las citas ya reservadas no cambian.**
+- Aplica a todos los profesionales de tu equipo.
+- Un [combo](/es/scheduling/services#combos) con exactamente los mismos
+  servicios ya reserva su propio tiempo, sin regla.
+
+Puedes crear una regla de tres formas:
+
+<Steps>
+  <Step title="Al editar o reservar">
+    En [Editar cita](/es/scheduling/edit-appointment) o en **Nueva cita**,
+    ajusta la duración de dos o más servicios y activa **Usar 1h siempre que
+    reserven estos servicios juntos**.
+  </Step>
+  <Step title="A mano">
+    En **Agenda → Servicios**, abre **Servicios hechos juntos** y toca **Nueva
+    regla**. Elige de 2 a 4 servicios y el **Tiempo reservado cuando se reservan
+    juntos**: de 5 en 5 minutos y menor que la suma.
+  </Step>
+  <Step title="Por sugerencia">
+    Cuando ajustas los mismos servicios a la misma duración en 3 citas en 90
+    días, Linkzee sugiere la regla en los detalles de la cita y en
+    **Servicios**. Toca **Usar siempre**, **Ahora no** (vuelve después de 3 más)
+    o **No sugerir para estos servicios**.
+  </Step>
+</Steps>
+
+En la lista, cada regla muestra su tiempo con **juntos** y lo que los servicios
+suman por separado. Borra una regla y la agenda vuelve a sumar el tiempo de
+cada servicio. Si un servicio de la regla se pausa o se borra, la regla deja de
+aplicarse y muestra **Un servicio de esta regla ya no está activo**.
+
+Solo el dueño del negocio crea y cambia estas reglas y configuraciones.
+
+<CardGroup cols={2}>
+  <Card title="Editar cita" icon="pen-to-square" href="/es/scheduling/edit-appointment">
+    Cambia servicios, duración y horario sin cancelar.
+  </Card>
+  <Card title="Horarios de atención" icon="clock" href="/es/scheduling/business-hours">
+    Cada cuánto se abren horarios y las reglas de cómo reserva la gente.
+  </Card>
+</CardGroup>

@@ -88,7 +88,7 @@ curl -X POST \
 | Parámetro | Tipo | Obligatorio | Descripción |
 | --- | --- | --- | --- |
 | `name` | string | Sí | Nombre del servicio (máx. 80 caracteres). |
-| `durationMin` | integer | Sí | Duración en minutos (5–720). |
+| `durationMin` | integer | Sí | Duración en minutos, de 5 a 720, de 5 en 5. Otros valores devuelven `400`. Una duración guardada fuera del paso sigue siendo válida mientras no la cambies. |
 | `price` | number | No | Precio en R$. Omítelo o envía `null` para que sea gratis. |
 | `description` | string | No | Descripción corta (máx. 300 caracteres). |
 | `color` | string | No | Color hexadecimal para el calendario, p. ej. `#2f80ed`. |
@@ -478,6 +478,8 @@ curl -X GET \
       { "startAt": "2026-07-21T12:00:00.000Z" },
       { "startAt": "2026-07-21T12:45:00.000Z" }
     ],
+    "durationMin": 45,
+    "sumMin": 45,
     "charge": {
       "mode": "deposit",
       "amountDueCents": 5000,
@@ -499,6 +501,18 @@ visitante paga al reservar: `mode` (`none`, `deposit` o `full`),
 `amountDueCents` (el importe a pagar en el momento de la reserva, en centavos),
 `totalCents` (el precio completo del servicio, en centavos) y `currency`. Sin
 cobro configurado, `mode` es `none` y los importes son `0`.
+
+`durationMin` es el tiempo reservado para todo el carrito y `sumMin` la suma
+simple de los servicios. Difieren cuando aplica una
+[regla de servicios hechos juntos](/es/scheduling/calendar-optimization#servicios-hechos-juntos)
+o un combo con exactamente los mismos servicios.
+
+Cuando el negocio aprovecha el tiempo entre citas, algunos `slots` quedan fuera
+de la grilla (por ejemplo 11:15, justo después de una cita que termina a esa
+hora). Ofrécelos exactamente como llegan. La configuración es `agenda.fit` en
+[`PATCH /v1/store`](/es/api-reference/store): `contiguous` (boolean) y
+`bufferUseMin` (`0`, `5`, `10` o `15`). Mira
+[Aprovechamiento de la agenda](/es/scheduling/calendar-optimization).
 
 ## Citas
 
@@ -555,6 +569,13 @@ curl -X GET \
 }
 ```
 
+`durationMin` es la duración de la propia cita (`endAt` menos `startAt`), que
+puede diferir del estándar de los servicios cuando se ajustó. `items` lista cada
+servicio de una cita con varios servicios (`offeringId`, `name`, `price`,
+`durationMin`, `bufferAfterMin`) y viene vacío con un solo servicio;
+`itemOfferingIds` trae los IDs de todos sus servicios; `bufferMin` es el
+intervalo que queda después de la cita (`null` en citas antiguas).
+
 ### Crear una cita
 
 ```
@@ -590,6 +611,9 @@ curl -X POST \
 | `notes` | string | No | Notas internas (máx. 500 caracteres). |
 | `leadId` | string | No | Vincula la cita a un cliente existente (lead) en lugar de crear un registro duplicado. |
 | `staffId` | string | No | El profesional que atenderá la cita (modo equipo). Se ignora en modo solo/pool. |
+| `extraOfferingIds` | array of string | No | Hasta 3 servicios más reservados junto con `offeringId` (4 en total). |
+| `durationMin` | integer | No | Duración propia de la cita en minutos, de 5 a 720, de 5 en 5. Omítela para usar el estándar de los servicios. El horario igual tiene que caber. |
+| `bufferOff` | boolean | No | `true` reserva esta cita sin intervalo después. |
 
 #### Respuesta
 
@@ -652,6 +676,8 @@ POST /v1/agenda/appointments/{id}/reschedule
 
 Mueve una cita a una nueva hora de inicio y notifica al visitante con la hora
 actualizada (y un enlace de Meet nuevo, cuando el servicio usa uno).
+
+La cita mantiene su duración y su intervalo. Solo cambia el horario (y, en modo equipo, el profesional).
 
 #### Solicitud
 

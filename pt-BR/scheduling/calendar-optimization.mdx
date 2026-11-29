@@ -1,0 +1,116 @@
+---
+title: Aproveitamento da agenda
+icon: stopwatch
+description: "Ofereça o horário logo depois de cada atendimento, use parte do intervalo quando faltar pouco e reserve menos tempo para serviços feitos juntos."
+---
+
+Horários numa grade fixa deixam buracos. Um atendimento que termina 11:15 faz o
+próximo horário oferecido ser 11:30, e um buraco de 1h não aceita serviços que
+somam 1h15, mesmo quando você faz os dois juntos em 1h. Estas opções fecham
+esses buracos.
+
+<Note>
+  Estas opções estão sendo liberadas aos poucos. Se ainda não aparecem na sua
+  conta, vão aparecer em breve.
+</Note>
+
+## Onde fica
+
+Abra **Agenda → Configurações**. O cartão **Aproveitamento da agenda** fica
+junto de **De quanto em quanto abrem horários**. Tudo salva sozinho enquanto você muda.
+
+## Aproveitar o tempo entre atendimentos
+
+Ligue **Aproveitar o tempo entre atendimentos** e a sua página de agendamento
+passa a oferecer também o horário exato em que o atendimento anterior termina:
+um atendimento que termina 11:15 libera **11:15** para o próximo, em vez de
+11:30. O início de cada faixa de trabalho também entra, como 13:10 depois de um
+bloqueio que termina nesse horário.
+
+- O cliente vê os horários em ordem, sem nenhum rótulo especial.
+- Os horários da grade que deixariam logo depois um buraco curto demais para
+  qualquer serviço seu somem da lista do cliente, para ninguém escolher 11:30 e
+  recriar o buraco.
+- Depois de um compromisso do Google Agenda ou de uma
+  [agenda vinculada](/pt-BR/scheduling/linked-calendars), o horário é
+  arredondado para os próximos 15 minutos, para o cliente nunca ver quando um
+  compromisso pessoal termina.
+- Você e a sua equipe podem marcar qualquer início de 5 em 5 minutos.
+- Para quem tem agenda vinculada, os horários continuam de 15 em 15 minutos e o
+  uso do intervalo (abaixo) não vale.
+
+Quer respiro entre clientes? Use o **intervalo** do serviço (em
+[Serviços](/pt-BR/scheduling/services)). O próximo horário só abre quando ele
+termina.
+
+Lojas novas já começam com isso ligado. Numa loja que já existia, começa
+desligado, e a aba **Hoje** mostra uma vez o cartão **Aproveite o tempo entre
+atendimentos**, com **Ativar** e **Agora não**. Dá para mudar quando quiser em
+Configurações.
+
+## Quando faltar pouco para caber, usar o intervalo
+
+**Quando faltar pouco para caber, usar o intervalo** tem as opções **Não**,
+**5 min**, **10 min** e **15 min**. Só vale quando o próprio serviço cabe e o
+que falta é parte do intervalo depois dele.
+
+Exemplo: um serviço de 55 min com 10 min de intervalo, num buraco de 1h. Com
+**5 min** escolhido, o horário é oferecido e o atendimento fica com 5 min de
+intervalo.
+
+- Ninguém espera e nenhum outro atendimento muda. Você só fica com menos
+  respiro.
+- O cliente não é avisado. Nos detalhes do agendamento você vê **Intervalo
+  reduzido em 5 min**.
+- Não cria horários novos. Só abre horários que o intervalo estava bloqueando.
+
+## Serviços feitos juntos
+
+Uma regra que diz: quando o cliente marcar estes serviços juntos, reservar este
+tempo. Por exemplo, dois serviços que separados somam 1h15 e que você faz juntos
+em 1h.
+
+- **Só o tempo muda.** Preço, sinal, créditos de pacote e comissão continuam por
+  serviço. O intervalo continua o mesmo.
+- Vale para novos agendamentos, inclusive os que os clientes marcam pelo seu
+  link. **Os agendamentos já marcados não mudam.**
+- Vale para todos os profissionais da equipe.
+- Um [combo](/pt-BR/scheduling/services#combos) com exatamente os mesmos
+  serviços já reserva o próprio tempo, sem regra.
+
+Você cria uma regra de três jeitos:
+
+<Steps>
+  <Step title="Ao editar ou agendar">
+    Em [Editar agendamento](/pt-BR/scheduling/edit-appointment) ou no **Novo
+    agendamento**, ajuste a duração de dois ou mais serviços e ligue **Usar 1h
+    sempre que marcarem esses serviços juntos**.
+  </Step>
+  <Step title="À mão">
+    Em **Agenda → Serviços**, abra **Serviços feitos juntos** e toque em **Nova
+    regra**. Escolha de 2 a 4 serviços e o **Tempo reservado quando marcarem
+    juntos**: de 5 em 5 minutos e menor que a soma.
+  </Step>
+  <Step title="Por sugestão">
+    Quando você ajusta os mesmos serviços para a mesma duração em 3
+    agendamentos em 90 dias, o Linkzee sugere a regra nos detalhes do
+    agendamento e em **Serviços**. Toque em **Usar sempre**, **Agora não** (volta
+    depois de mais 3) ou **Não sugerir para estes serviços**.
+  </Step>
+</Steps>
+
+Na lista, cada regra mostra o tempo com **juntos** e quanto os serviços somam
+separados. Apague uma regra e a agenda volta a somar o tempo de cada serviço. Se
+um serviço da regra for pausado ou apagado, a regra deixa de valer e mostra **Um
+serviço desta regra não está mais ativo**.
+
+Só o dono do negócio cria e muda essas regras e configurações.
+
+<CardGroup cols={2}>
+  <Card title="Editar agendamento" icon="pen-to-square" href="/pt-BR/scheduling/edit-appointment">
+    Troque serviços, duração e horário sem cancelar.
+  </Card>
+  <Card title="Horários de atendimento" icon="clock" href="/pt-BR/scheduling/business-hours">
+    De quanto em quanto abrem horários e as regras de como as pessoas agendam.
+  </Card>
+</CardGroup>

@@ -90,7 +90,7 @@ curl -X POST \
 | Parâmetro | Tipo | Obrigatório | Descrição |
 | --- | --- | --- | --- |
 | `name` | string | Sim | Nome do serviço (máx. 80 caracteres). |
-| `durationMin` | integer | Sim | Duração em minutos (5–720). |
+| `durationMin` | integer | Sim | Duração em minutos, de 5 a 720, de 5 em 5. Outros valores retornam `400`. Uma duração gravada fora do passo continua válida enquanto você não a muda. |
 | `price` | number | Não | Preço em R$. Omita ou envie `null` para gratuito. |
 | `description` | string | Não | Descrição curta (máx. 300 caracteres). |
 | `color` | string | Não | Cor em hexadecimal para a agenda, ex.: `#2f80ed`. |
@@ -482,6 +482,8 @@ curl -X GET \
       { "startAt": "2026-07-21T12:00:00.000Z" },
       { "startAt": "2026-07-21T12:45:00.000Z" }
     ],
+    "durationMin": 45,
+    "sumMin": 45,
     "charge": {
       "mode": "deposit",
       "amountDueCents": 5000,
@@ -504,6 +506,18 @@ visitante paga ao reservar: `mode` (`none`, `deposit` ou `full`),
 `amountDueCents` (o valor devido no momento da reserva, em centavos),
 `totalCents` (o preço completo do serviço, em centavos) e `currency`. Sem
 cobrança configurada, `mode` é `none` e os valores são `0`.
+
+`durationMin` é o tempo reservado para o carrinho inteiro e `sumMin` a soma
+simples dos serviços. Eles diferem quando vale uma
+[regra de serviços feitos juntos](/pt-BR/scheduling/calendar-optimization)
+ou um combo com exatamente os mesmos serviços.
+
+Quando o negócio aproveita o tempo entre atendimentos, alguns `slots` ficam fora
+da grade (por exemplo 11:15, logo depois de um atendimento que termina nesse
+horário). Ofereça exatamente como vieram. A configuração é `agenda.fit` no
+[`PATCH /v1/store`](/pt-BR/api-reference/store): `contiguous` (boolean) e
+`bufferUseMin` (`0`, `5`, `10` ou `15`). Veja
+[Aproveitamento da agenda](/pt-BR/scheduling/calendar-optimization).
 
 ## Agendamentos
 
@@ -560,6 +574,13 @@ curl -X GET \
 }
 ```
 
+`durationMin` é a duração do próprio agendamento (`endAt` menos `startAt`), que
+pode diferir do padrão dos serviços quando foi ajustada. `items` lista cada
+serviço de um agendamento com vários serviços (`offeringId`, `name`, `price`,
+`durationMin`, `bufferAfterMin`) e vem vazio quando há um serviço só;
+`itemOfferingIds` traz os IDs de todos os serviços; `bufferMin` é o intervalo
+mantido depois do agendamento (`null` em agendamentos antigos).
+
 ### Criar um agendamento
 
 ```
@@ -595,6 +616,9 @@ curl -X POST \
 | `notes` | string | Não | Notas internas (máx. 500 caracteres). |
 | `leadId` | string | Não | Vincula o agendamento a um cliente (lead) existente em vez de criar um registro duplicado. |
 | `staffId` | string | Não | O atendente que vai realizar o agendamento (modo equipe). Ignorado nos modos solo/pool. |
+| `extraOfferingIds` | array of string | Não | Até 3 serviços a mais marcados junto com `offeringId` (4 no total). |
+| `durationMin` | integer | Não | Duração própria do agendamento em minutos, de 5 a 720, de 5 em 5. Omita para usar o padrão dos serviços. O horário ainda precisa caber. |
+| `bufferOff` | boolean | Não | `true` marca este agendamento sem intervalo depois. |
 
 #### Resposta
 
@@ -657,6 +681,8 @@ POST /v1/agenda/appointments/{id}/reschedule
 
 Move um agendamento para um novo horário de início e notifica o visitante com o
 horário atualizado (e um novo link do Meet, quando o serviço usa um).
+
+O agendamento mantém a duração e o intervalo. Só o horário (e, no modo equipe, o profissional) muda.
 
 #### Requisição
 

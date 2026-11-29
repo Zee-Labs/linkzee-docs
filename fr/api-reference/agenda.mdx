@@ -91,7 +91,7 @@ curl -X POST \
 | Paramètre | Type | Requis | Description |
 | --- | --- | --- | --- |
 | `name` | string | Oui | Nom du service (max. 80 caractères). |
-| `durationMin` | integer | Oui | Durée en minutes (5–720). |
+| `durationMin` | integer | Oui | Durée en minutes, de 5 à 720 par pas de 5. Les autres valeurs renvoient `400`. Une durée enregistrée hors du pas reste valable tant que vous ne la changez pas. |
 | `price` | number | Non | Prix en R$. Omettez ou envoyez `null` pour un service gratuit. |
 | `description` | string | Non | Description courte (max. 300 caractères). |
 | `color` | string | Non | Couleur hexadécimale pour l'agenda, par ex. `#2f80ed`. |
@@ -483,6 +483,8 @@ curl -X GET \
       { "startAt": "2026-07-21T12:00:00.000Z" },
       { "startAt": "2026-07-21T12:45:00.000Z" }
     ],
+    "durationMin": 45,
+    "sumMin": 45,
     "charge": {
       "mode": "deposit",
       "amountDueCents": 5000,
@@ -505,6 +507,18 @@ visiteur paie au moment de la réservation : `mode` (`none`, `deposit` ou `full`
 `amountDueCents` (le montant dû à la réservation, en centimes), `totalCents`
 (le prix complet du service, en centimes) et `currency`. Sans paiement configuré,
 `mode` vaut `none` et les montants sont `0`.
+
+`durationMin` est le temps réservé pour tout le panier et `sumMin` la simple
+somme des services. Ils diffèrent quand une
+[règle de prestations faites ensemble](/fr/scheduling/calendar-optimization#prestations-faites-ensemble)
+ou un combo avec exactement les mêmes services s'applique.
+
+Quand l'établissement utilise le temps entre les rendez-vous, certains `slots`
+sont hors grille (par exemple 11:15, juste après un rendez-vous qui se termine à
+cette heure). Proposez-les tels quels. Le réglage est `agenda.fit` dans
+[`PATCH /v1/store`](/fr/api-reference/store) : `contiguous` (booléen) et
+`bufferUseMin` (`0`, `5`, `10` ou `15`). Voir
+[Optimisation de l'agenda](/fr/scheduling/calendar-optimization).
 
 ## Réservations
 
@@ -561,6 +575,13 @@ curl -X GET \
 }
 ```
 
+`durationMin` est la durée propre du rendez-vous (`endAt` moins `startAt`), qui
+peut différer du standard des services quand elle a été ajustée. `items` liste
+chaque service d'un rendez-vous à plusieurs services (`offeringId`, `name`,
+`price`, `durationMin`, `bufferAfterMin`) et est vide pour un seul service ;
+`itemOfferingIds` contient les IDs de tous ses services ; `bufferMin` est la
+pause conservée après le rendez-vous (`null` pour les anciens rendez-vous).
+
 ### Créer une réservation
 
 ```
@@ -596,6 +617,9 @@ curl -X POST \
 | `notes` | string | Non | Notes internes (max. 500 caractères). |
 | `leadId` | string | Non | Lie la réservation à un client (lead) existant au lieu de créer une fiche en double. |
 | `staffId` | string | Non | Le membre de l'équipe qui prendra en charge la réservation (mode équipe). Ignoré en mode solo/pool. |
+| `extraOfferingIds` | array of string | Non | Jusqu'à 3 services de plus réservés avec `offeringId` (4 au total). |
+| `durationMin` | integer | Non | Durée propre du rendez-vous en minutes, de 5 à 720 par pas de 5. Omettez-la pour utiliser le standard des services. Le créneau doit quand même convenir. |
+| `bufferOff` | boolean | Non | `true` réserve ce rendez-vous sans pause après. |
 
 #### Réponse
 
@@ -658,6 +682,8 @@ POST /v1/agenda/appointments/{id}/reschedule
 
 Déplace une réservation vers une nouvelle heure de début et informe le visiteur de
 l'horaire mis à jour (et d'un nouveau lien Meet, lorsque le service en utilise un).
+
+Le rendez-vous garde sa durée et sa pause. Seul l'horaire (et, en mode équipe, le membre de l'équipe) change.
 
 #### Requête
 
