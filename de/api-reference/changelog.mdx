@@ -8,6 +8,34 @@ Diese Seite listet die Änderungen am API-Vertrag und an den MCP-Tools auf, die
 sich auf eine Integration auswirken können. Jeder Eintrag sagt, was sich
 geändert hat und was zu tun ist.
 
+<Update label="Dezember 2026" description="Optionale Funktionen der Bio: Etikett, Titel über dem Foto und Begleittext" tags={["API", "MCP"]}>
+
+### Neu
+
+- **`badge`** und **`showTitleOnMedia`** in `POST /v1/links`,
+  `PATCH /v1/links/{id}`, `create_link` und `update_link`: ein kurzes Etikett
+  auf einer Medienkarte (bis zu 18 Zeichen, ohne farbige Emoji) und der Titel
+  über dem Foto. Siehe [Links](/de/your-page/links).
+- **`showBlockTitle`** (Galerie im Layout `carousel`) und **`introText`**
+  (Galerie im Layout `carousel` oder `reel`, bis zu 160 Zeichen) in denselben
+  Routen und Tools sowie in `set_block_media`.
+- **`showDescription`** in `POST`/`PATCH /v1/collections` und
+  `manage_collection`: zeigt die `description` der Sammlung unter ihrem Titel.
+  Aus bleibt die Beschreibung privat.
+- **`aiAskPlaceholder`** in `PATCH /v1/store` und `manage_ai_assistant`
+  (`op: "settings"`): der Text der Fragezeile, bis zu 40 Zeichen. Leer heißt
+  Standardtext in der Sprache der Besucher.
+- Die neuen Felder kommen in den Antworten zu Links, Sammlungen und Store
+  zurück.
+
+Nichts ist Pflicht. Jedes neue Feld ist zu Beginn aus oder leer, die Seiten
+bleiben also gleich, bis der Inhaber etwas einschaltet. Texte werden bereinigt
+(Zeilenumbrüche und doppelte Leerzeichen werden zu einem Leerzeichen,
+unsichtbare Zeichen werden entfernt), und ein Wert über dem Limit gibt `400`
+mit einer übersetzten Meldung zurück.
+
+</Update>
+
 <Update label="November 2026" description="Mehrere Leistungen pro Termin und die Zeit zwischen Terminen" tags={["API", "MCP"]}>
 
 ### Neu

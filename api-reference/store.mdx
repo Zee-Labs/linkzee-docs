@@ -103,7 +103,7 @@ curl -X GET \
 | Header | `headerLayout`, `titleStyle`, `logoUrl`, `bannerUrl`, `headerSettings` (`heroMedia`, `heroAvatar`, `shapeId`, `shapeColor`, `wordmarkUrl`, `heroPhotoUrl`, `cutoutUrl`, `heroVideo`) |
 | Socials | `social`, `whatsapp`, `socialsPosition`, `socialOrder`, `socialCards` |
 | Storefront and cards | `vitrineEnabled`, `vitrineStyle`, `gridDensity`, `vitrineLayout`, `vitrinePhotoFit`, `mapAddress`, `mapTheme`, `mapLayout`, `openingHours`, `servicesEnabled`, `packagesEnabled`, `instagramEnabled`, `googleReviewEnabled`, `googleReviewUrl`, `reviewsBlock` |
-| AI assistant | `aiAssistantTone`, `aiEmoji` |
+| AI assistant | `aiAssistantTone`, `aiEmoji`, `aiAskPlaceholder` |
 | PIX tips | `tips` as a summary: `enabled`, `pixKeyType`, `pixKeyPreview` (last 4 characters), `recipientName`. Never the key. |
 | Agenda | `agenda` settings (no personal data). |
 | Lead webhook | `leadWebhook` with only `host` and `enabled`. Never the path or the signing secret. |
@@ -178,6 +178,7 @@ Every field is optional; send only what you want to change.
 | `pixels` | object | Tracking pixel ids: `metaPixelId`, `tiktokPixelId`, `gaMeasurementId`. |
 | `capiToken` | string | Meta Conversion API token. Sent in plain text, stored encrypted. Empty means "keep the current one". |
 | `isActive` | boolean | Whether the public page is live. `false` hides it. |
+| `aiAskPlaceholder` | string | Text of the bar on your page that opens the AI assistant (max 40 chars). One text for every language. `""` goes back to the default text in the visitor's language. Over the limit returns `400`. |
 
 ### Theme inheritance
 

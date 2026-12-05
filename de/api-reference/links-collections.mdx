@@ -120,6 +120,10 @@ curl -X POST \
 | `posterUrl` | string | Nein | Poster eines Video-Titelbilds, eine URL des Linkzee-CDN. |
 | `caption` | string | Nein | Sichtbare Bildunterschrift einer Medienkarte (max. 160). Der `title` bleibt der interne Name. |
 | `subtitle` | string | Nein | Untertitel eines Ergebnisabschnitts (Medienblöcke). |
+| `badge` | string | Nein | Medienkarten (`image`, `video` oder `embed`, außer Spotify): kurzes Etikett oben links in der Ecke, in Großbuchstaben. Bis zu 18 Zeichen. Farbige Emoji werden abgelehnt; einfache Symbole wie ★ gehen. `""` entfernt es. |
+| `showTitleOnMedia` | boolean | Nein | Medienkarten: zeigt den `title` groß über dem Medium, darunter die `caption`. Braucht einen Titel. Standard `false`. |
+| `showBlockTitle` | boolean | Nein | Nur `gallery` mit `galleryLayout: "carousel"`: zeigt den Blocktitel als Abschnittstitel. Standard `false`. |
+| `introText` | string | Nein | `gallery` im Layout `carousel` oder `reel`: Begleittext direkt unter dem Blocktitel. Bis zu 160 Zeichen. `""` entfernt ihn. |
 | `mediaConsent` | boolean | Nein | Medienblöcke: bestätigt, dass du die Erlaubnis der fotografierten Personen hast. Erforderlich, bevor Fotos gespeichert werden; gespeichert als `mediaConsentAt`. |
 | `scheduledStartAt` | string \| null | Nein | Zeitpunkt, ab dem der Link erscheint, ISO 8601 **mit Offset**, zum Beispiel `2026-11-27T00:00:00-03:00` oder `2026-11-27T03:00:00Z`. `null` löscht ihn. |
 | `scheduledEndAt` | string \| null | Nein | Zeitpunkt, an dem der Link verschwindet, im selben Format. Muss nach `scheduledStartAt` liegen. `null` löscht ihn. Beide `null` bedeutet immer sichtbar. |
@@ -130,6 +134,16 @@ Ein Kartentitelbild vom Typ `image` wird mit `POST /v1/uploads/image`
 Ein **Kartenvideo** (`mediaType: "video"`) kann nicht von einer externen URL
 kommen: Es wird nur über einen Upload-Link und das MCP-Tool `set_link_media`
 gesendet.
+</Note>
+
+<Note>
+`badge`, `showTitleOnMedia`, `showBlockTitle` und `introText` sind zu Beginn
+leer oder `false` und kommen in den Antworten der Links zurück. Texte werden vor
+dem Speichern bereinigt: Zeilenumbrüche und doppelte Leerzeichen werden zu
+einem Leerzeichen, unsichtbare Zeichen werden entfernt. Über dem Limit antwortet
+die API mit `400` und einer übersetzten Meldung. `before_after`-Blöcke und das
+Layout `strip` nutzen weder `showBlockTitle` noch `introText`, deshalb leert
+die API beide. Ein Wechsel von `galleryLayout` leert, was nicht mehr passt.
 </Note>
 
 #### Antwort
@@ -211,6 +225,10 @@ curl -X PATCH \
 | `posterUrl` | string | Nein | Neues Video-Poster. |
 | `caption` | string | Nein | Sichtbare Bildunterschrift einer Medienkarte (max. 160). |
 | `subtitle` | string | Nein | Untertitel eines Ergebnisabschnitts. |
+| `badge` | string | Nein | Etikett der Medienkarte, bis zu 18 Zeichen, ohne farbige Emoji. `""` entfernt es. |
+| `showTitleOnMedia` | boolean | Nein | Zeigt oder verbirgt den Titel über dem Medium der Karte. |
+| `showBlockTitle` | boolean | Nein | Galerie `carousel`: zeigt oder verbirgt den Blocktitel als Abschnittstitel. |
+| `introText` | string | Nein | Galerie `carousel` oder `reel`: Begleittext unter dem Blocktitel (max. 160). `""` entfernt ihn. |
 | `mediaItems` | array | Nein | Medienblöcke: die **vollständige** Liste der Elemente (sie ersetzt die gespeicherte). Siehe unten. |
 | `mediaLabels` | object | Nein | `before_after`: Beschriftungen `{ "before": "", "after": "" }` (je max. 24). Leer bedeutet den lokalisierten Standard. |
 | `mediaStartPct` | integer | Nein | `before_after`: wo die verschiebbare Kante startet, als Prozentsatz der Breite von links (10 bis 90, Standard 50). |
@@ -415,6 +433,7 @@ curl -X POST \
 | `slug` | string | Nein | URL-freundlicher Bezeichner, bis zu 60 Zeichen. Wird aus `name` abgeleitet, wenn weggelassen. |
 | `emoji` | string | Nein | Ein Emoji, das neben dem Namen angezeigt wird. Bis zu 16 Zeichen. |
 | `description` | string | Nein | Kurze Beschreibung. Bis zu 280 Zeichen. |
+| `showDescription` | boolean | Nein | Zeigt `description` unter dem Titel der Sammlung auf deiner Seite. Standard `false`: Die Beschreibung bleibt privat und erscheint in keiner öffentlichen Antwort. Kommt in den Antworten der Sammlungen zurück. |
 | `isActive` | boolean | Nein | Ob die Sammlung sichtbar ist. Standard ist `true`. |
 | `order` | integer | Nein | Anzeigeposition. |
 
@@ -466,6 +485,7 @@ curl -X PATCH \
 | `slug` | string | Nein | Neuer Slug, bis zu 60 Zeichen. |
 | `emoji` | string | Nein | Neues Emoji. Bis zu 16 Zeichen. |
 | `description` | string | Nein | Neue Beschreibung. Bis zu 280 Zeichen. |
+| `showDescription` | boolean | Nein | Zeigt oder verbirgt `description` auf deiner Seite. Aus bleibt die Beschreibung privat. |
 | `isActive` | boolean | Nein | Blendet die Sammlung ein oder aus. |
 | `order` | integer | Nein | Neue Anzeigeposition. |
 

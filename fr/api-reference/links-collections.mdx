@@ -120,6 +120,10 @@ curl -X POST \
 | `posterUrl` | string | Non | Image d'affiche d'une couverture vidéo, une URL du CDN de Linkzee. |
 | `caption` | string | Non | Légende visible d'une carte de média (160 max.). Le `title` reste le nom interne. |
 | `subtitle` | string | Non | Sous-titre d'une section de résultats (blocs de médias). |
+| `badge` | string | Non | Cartes de média (`image`, `video` ou `embed`, sauf Spotify) : courte étiquette dans le coin supérieur gauche, en majuscules. Jusqu'à 18 caractères. Les emoji en couleur sont refusés ; les symboles simples comme ★ passent. `""` la retire. |
+| `showTitleOnMedia` | boolean | Non | Cartes de média : affiche le `title` en grand sur le média, avec la `caption` en dessous. Un titre est nécessaire. `false` par défaut. |
+| `showBlockTitle` | boolean | Non | `gallery` avec `galleryLayout: "carousel"` uniquement : affiche le titre du bloc comme titre de section. `false` par défaut. |
+| `introText` | string | Non | `gallery` en disposition `carousel` ou `reel` : texte d'accompagnement juste sous le titre du bloc. Jusqu'à 160 caractères. `""` le retire. |
 | `mediaConsent` | boolean | Non | Blocs de médias : confirme que vous avez l'autorisation des personnes photographiées. Requis avant l'enregistrement des photos ; stocké sous `mediaConsentAt`. |
 | `scheduledStartAt` | string \| null | Non | Instant à partir duquel le lien apparaît, en ISO 8601 **avec le décalage**, par exemple `2026-11-27T00:00:00-03:00` ou `2026-11-27T03:00:00Z`. `null` l'efface. |
 | `scheduledEndAt` | string \| null | Non | Instant auquel le lien disparaît, même format. Doit être postérieur à `scheduledStartAt`. `null` l'efface. Les deux à `null` signifie toujours visible. |
@@ -129,6 +133,16 @@ Une couverture de carte de type `image` s'envoie avec `POST /v1/uploads/image`
 (`kind=linkMedia`) et l'URL renvoyée va dans `mediaUrl`. Une **vidéo de carte**
 (`mediaType: "video"`) ne peut pas venir d'une URL externe : elle s'envoie
 uniquement via un lien d'envoi et l'outil MCP `set_link_media`.
+</Note>
+
+<Note>
+`badge`, `showTitleOnMedia`, `showBlockTitle` et `introText` sont vides ou à
+`false` au départ et reviennent dans les réponses des liens. Les textes sont
+nettoyés avant l'enregistrement : les sauts de ligne et les espaces répétés
+deviennent un espace, et les caractères invisibles sont retirés. Au-delà de la
+limite, l'API répond `400` avec un message traduit. Les blocs `before_after` et
+la disposition `strip` n'utilisent ni `showBlockTitle` ni `introText` : l'API
+les efface. Changer `galleryLayout` efface ce qui ne s'applique plus.
 </Note>
 
 #### Réponse
@@ -209,6 +223,10 @@ curl -X PATCH \
 | `posterUrl` | string | Non | Nouvelle image d'affiche vidéo. |
 | `caption` | string | Non | Légende visible d'une carte de média (160 max.). |
 | `subtitle` | string | Non | Sous-titre d'une section de résultats. |
+| `badge` | string | Non | Étiquette de la carte de média, jusqu'à 18 caractères, sans emoji en couleur. `""` la retire. |
+| `showTitleOnMedia` | boolean | Non | Affiche ou masque le titre sur le média de la carte. |
+| `showBlockTitle` | boolean | Non | Galerie `carousel` : affiche ou masque le titre du bloc comme titre de section. |
+| `introText` | string | Non | Galerie `carousel` ou `reel` : texte d'accompagnement sous le titre du bloc (160 max.). `""` le retire. |
 | `mediaItems` | array | Non | Blocs de médias : la liste **complète** des éléments (elle remplace celle enregistrée). Voir ci-dessous. |
 | `mediaLabels` | object | Non | `before_after` : libellés `{ "before": "", "after": "" }` (24 max. chacun). Vide signifie la valeur par défaut traduite. |
 | `mediaStartPct` | integer | Non | `before_after` : position de départ du bord à faire glisser, en pourcentage de la largeur depuis la gauche (de 10 à 90, 50 par défaut). |
@@ -413,6 +431,7 @@ curl -X POST \
 | `slug` | string | Non | Identifiant adapté aux URL, jusqu'à 60 caractères. Dérivé de `name` si omis. |
 | `emoji` | string | Non | Un emoji affiché à côté du nom. Jusqu'à 16 caractères. |
 | `description` | string | Non | Courte description. Jusqu'à 280 caractères. |
+| `showDescription` | boolean | Non | Affiche `description` sous le titre de la collection sur votre page. `false` par défaut : la description reste privée et ne sort dans aucune réponse publique. Renvoyé dans les réponses des collections. |
 | `isActive` | boolean | Non | Indique si la collection est visible. Vaut `true` par défaut. |
 | `order` | integer | Non | Position d'affichage. |
 
@@ -464,6 +483,7 @@ curl -X PATCH \
 | `slug` | string | Non | Nouveau slug, jusqu'à 60 caractères. |
 | `emoji` | string | Non | Nouvel emoji. Jusqu'à 16 caractères. |
 | `description` | string | Non | Nouvelle description. Jusqu'à 280 caractères. |
+| `showDescription` | boolean | Non | Affiche ou masque `description` sur votre page. Désactivé, la description reste privée. |
 | `isActive` | boolean | Non | Affiche ou masque la collection. |
 | `order` | integer | Non | Nouvelle position d'affichage. |
 

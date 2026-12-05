@@ -106,7 +106,7 @@ curl -X GET \
 | Header | `headerLayout`, `titleStyle`, `logoUrl`, `bannerUrl`, `headerSettings` (`heroMedia`, `heroAvatar`, `shapeId`, `shapeColor`, `wordmarkUrl`, `heroPhotoUrl`, `cutoutUrl`, `heroVideo`) |
 | Soziale Netzwerke | `social`, `whatsapp`, `socialsPosition`, `socialOrder`, `socialCards` |
 | Schaufenster und Karten | `vitrineEnabled`, `vitrineStyle`, `gridDensity`, `vitrineLayout`, `vitrinePhotoFit`, `mapAddress`, `mapTheme`, `mapLayout`, `openingHours`, `servicesEnabled`, `packagesEnabled`, `instagramEnabled`, `googleReviewEnabled`, `googleReviewUrl`, `reviewsBlock` |
-| KI-Assistent | `aiAssistantTone`, `aiEmoji` |
+| KI-Assistent | `aiAssistantTone`, `aiEmoji`, `aiAskPlaceholder` |
 | PIX-Trinkgelder | `tips` als Zusammenfassung: `enabled`, `pixKeyType`, `pixKeyPreview` (letzte 4 Zeichen), `recipientName`. Nie der Schlüssel. |
 | Agenda | `agenda`-Einstellungen (keine personenbezogenen Daten). |
 | Lead-Webhook | `leadWebhook` nur mit `host` und `enabled`. Nie der Pfad oder das Signaturgeheimnis. |
@@ -182,6 +182,7 @@ Jedes Feld ist optional; sende nur, was du ändern möchtest.
 | `pixels` | object | IDs der Tracking-Pixel: `metaPixelId`, `tiktokPixelId`, `gaMeasurementId`. |
 | `capiToken` | string | Token der Meta Conversion API. Im Klartext gesendet, verschlüsselt gespeichert. Leer bedeutet "das aktuelle behalten". |
 | `isActive` | boolean | Ob die öffentliche Seite live ist. `false` blendet sie aus. |
+| `aiAskPlaceholder` | string | Text der Zeile auf deiner Seite, die den KI-Assistenten öffnet (max. 40 Zeichen). Ein Text für alle Sprachen. `""` kehrt zum Standardtext in der Sprache der Besucher zurück. Über dem Limit `400`. |
 
 ### Theme-Vererbung
 

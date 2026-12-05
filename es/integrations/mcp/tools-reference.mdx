@@ -111,12 +111,12 @@ colores iguales a la paleta del preset no cuentan como colores personalizados. E
 | `list_links` | read | Cada enlace y bloque de medios, incluidos los ocultos, programados y sin terminar. Cada elemento indica `published` y, cuando es `false`, un `reason`: `hidden`, `scheduled`, `missing_destination`, `missing_photos`, `pending_video` o `failed_video`. Los elementos de medios traen `slot`, `type` y `status` (`ready`, `pending` o `failed`). |
 | `list_collections` | read | Grupos de enlaces: id, nombre, emoji, descripción, `isActive`, orden. |
 | `get_content_tree` | read | El árbol de la zona de enlaces en el orden de la página, en el formato exacto que acepta `reorder_content`, con las tarjetas especiales como `{ "type": "section", "key": "..." }`. |
-| `create_link` | write | Agrega un enlace o un bloque de medios. Acepta `thumbnail`, `isActive`, `isFeatured`, `highlightFx`, `emphasis`, una ventana de programación (ISO 8601 con offset) y los campos del bloque. `idempotencyKey` opcional. |
-| `update_link` | write | Cambia solo los campos enviados. `mediaItems` es la lista completa; omitir un slot de video requiere `confirmRemoveVideos: true`. |
+| `create_link` | write | Agrega un enlace o un bloque de medios. Acepta `thumbnail`, `isActive`, `isFeatured`, `highlightFx`, `emphasis`, una ventana de programación (ISO 8601 con offset), los campos del bloque y los opcionales `badge`, `showTitleOnMedia`, `showBlockTitle` y `introText`. `idempotencyKey` opcional. |
+| `update_link` | write | Cambia solo los campos enviados. `mediaItems` es la lista completa; omitir un slot de video requiere `confirmRemoveVideos: true`. Acepta los mismos cuatro campos opcionales de `create_link`. |
 | `delete_link` | write | Elimina un enlace (`confirm: true`). |
-| `set_block_media` | write | Define la lista completa de elementos de un bloque Antes y Después o Galería: fotos, videos (solo galería Reel), etiquetas y botones. Los archivos nuevos requieren `mediaConsent: true`. |
+| `set_block_media` | write | Define la lista completa de elementos de un bloque Antes y Después o Galería: fotos, videos (solo galería Reel), etiquetas y botones. Los archivos nuevos requieren `mediaConsent: true`. También acepta `showBlockTitle` (solo carrusel) y `introText` (carrusel o Reel). |
 | `set_link_media` | write | Portada de una tarjeta de enlace: `image`, `embed` (YouTube, Vimeo, TikTok, Spotify o Panda), `video` (solo un `uploadId`, más un póster) o `none`. |
-| `manage_collection` | write | Crea, actualiza o elimina un grupo de enlaces (`description`, `isActive`). |
+| `manage_collection` | write | Crea, actualiza o elimina un grupo de enlaces (`description`, `showDescription`, `isActive`). |
 | `reorder_content` | write | Reordena enlaces, colecciones, asistentes de IA y tarjetas especiales. Los elementos omitidos conservan su lugar. |
 
 ## Productos y categorías
@@ -153,7 +153,7 @@ colores iguales a la paleta del preset no cuentan como colores personalizados. E
 | Herramienta | Acceso | Qué hace |
 | --- | --- | --- |
 | `list_ai_assistants` | read | Tarjetas de asistente de IA: id, título, avatar, apertura, botones de inicio, `isActive`. |
-| `manage_ai_assistant` | write | Crea, actualiza o elimina un asistente (`personality`, `instructions`, `collectionId`, `isActive`, captura de leads) o cambia los ajustes globales (`op: "settings"`). |
+| `manage_ai_assistant` | write | Crea, actualiza o elimina un asistente (`personality`, `instructions`, `collectionId`, `isActive`, captura de leads) o cambia los ajustes globales (`op: "settings"`, incluido `aiAskPlaceholder`, el texto de la barra de preguntas). |
 | `get_onboarding_brief` | read | Durante el onboarding guiado: las respuestas ya dadas y el guion de la entrevista en el idioma del dueño. |
 | `propose_onboarding_bio` | write | Durante el onboarding guiado: guarda la propuesta en el borrador. La persona la revisa y la publica en Linkzee. |
 | `get_bio_playbook` | read | El estándar de calidad de Linkzee para una bio, el plan actual y las guías de campos (`toolGuide`: design, links, agenda). |
