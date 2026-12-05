@@ -8,6 +8,34 @@ Cette page liste les changements du contrat de l'API et des outils MCP qui peuve
 affecter une intégration. Chaque entrée indique ce qui a changé et ce qu'il faut
 faire.
 
+<Update label="Décembre 2026" description="Options facultatives de la bio : étiquette, titre sur la photo et texte d'accompagnement" tags={["API", "MCP"]}>
+
+### Nouveautés
+
+- **`badge`** et **`showTitleOnMedia`** dans `POST /v1/links`,
+  `PATCH /v1/links/{id}`, `create_link` et `update_link` : une courte étiquette
+  sur une carte de média (jusqu'à 18 caractères, sans emoji en couleur) et le
+  titre sur la photo. Voir [Liens](/fr/your-page/links).
+- **`showBlockTitle`** (Galerie en disposition `carousel`) et **`introText`**
+  (Galerie en disposition `carousel` ou `reel`, jusqu'à 160 caractères) dans
+  les mêmes routes et outils, et dans `set_block_media`.
+- **`showDescription`** dans `POST`/`PATCH /v1/collections` et
+  `manage_collection` : affiche la `description` de la collection sous son
+  titre. Désactivé, la description reste privée.
+- **`aiAskPlaceholder`** dans `PATCH /v1/store` et `manage_ai_assistant`
+  (`op: "settings"`) : le texte de la barre de question, jusqu'à 40 caractères.
+  Vide, c'est le texte par défaut dans la langue du visiteur.
+- Les nouveaux champs reviennent dans les réponses des liens, des collections
+  et de la boutique.
+
+Rien n'est obligatoire. Chaque nouveau champ est désactivé ou vide au départ :
+les pages restent identiques tant que le propriétaire n'active rien. Les textes
+sont nettoyés (les sauts de ligne et les espaces répétés deviennent un espace,
+les caractères invisibles sont retirés), et une valeur au-delà de la limite
+renvoie `400` avec un message traduit.
+
+</Update>
+
 <Update label="Novembre 2026" description="Plusieurs services par rendez-vous et le temps entre les rendez-vous" tags={["API", "MCP"]}>
 
 ### Nouveautés

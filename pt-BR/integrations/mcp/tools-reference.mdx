@@ -112,12 +112,12 @@ personalizadas.
 | `list_links` | read | Todos os links e blocos de mídia, incluindo os ocultos, agendados e incompletos. Cada item diz `published` e, quando `false`, um `reason`: `hidden`, `scheduled`, `missing_destination`, `missing_photos`, `pending_video` ou `failed_video`. Os itens de mídia trazem `slot`, `type` e `status` (`ready`, `pending` ou `failed`). |
 | `list_collections` | read | Grupos de links: id, nome, emoji, descrição, `isActive`, ordem. |
 | `get_content_tree` | read | A árvore da zona de links na ordem da página, no formato exato que o `reorder_content` aceita, com os cards especiais como `{ "type": "section", "key": "..." }`. |
-| `create_link` | write | Adiciona um link ou um bloco de mídia. Aceita `thumbnail`, `isActive`, `isFeatured`, `highlightFx`, `emphasis`, uma janela de agendamento (ISO 8601 com offset) e os campos de bloco. `idempotencyKey` opcional. |
-| `update_link` | write | Altera só os campos enviados. `mediaItems` é a lista completa; deixar de fora um slot de vídeo exige `confirmRemoveVideos: true`. |
+| `create_link` | write | Adiciona um link ou um bloco de mídia. Aceita `thumbnail`, `isActive`, `isFeatured`, `highlightFx`, `emphasis`, uma janela de agendamento (ISO 8601 com offset), os campos de bloco e os opcionais `badge`, `showTitleOnMedia`, `showBlockTitle` e `introText`. `idempotencyKey` opcional. |
+| `update_link` | write | Altera só os campos enviados. `mediaItems` é a lista completa; deixar de fora um slot de vídeo exige `confirmRemoveVideos: true`. Aceita os mesmos quatro campos opcionais do `create_link`. |
 | `delete_link` | write | Exclui um link (`confirm: true`). |
-| `set_block_media` | write | Define a lista completa de itens de um bloco Antes e Depois ou Galeria: fotos, vídeos (só na galeria Reel), rótulos e botões. Arquivos novos exigem `mediaConsent: true`. |
+| `set_block_media` | write | Define a lista completa de itens de um bloco Antes e Depois ou Galeria: fotos, vídeos (só na galeria Reel), rótulos e botões. Arquivos novos exigem `mediaConsent: true`. Aceita também `showBlockTitle` (só carrossel) e `introText` (carrossel ou Reel). |
 | `set_link_media` | write | Capa de um card de link: `image`, `embed` (YouTube, Vimeo, TikTok, Spotify ou Panda), `video` (só um `uploadId`, mais um poster) ou `none`. |
-| `manage_collection` | write | Cria, atualiza ou exclui um grupo de links (`description`, `isActive`). |
+| `manage_collection` | write | Cria, atualiza ou exclui um grupo de links (`description`, `showDescription`, `isActive`). |
 | `reorder_content` | write | Reordena links, coleções, assistentes de IA e cards especiais. Itens deixados de fora mantêm o lugar. |
 
 ## Produtos e categorias
@@ -154,7 +154,7 @@ personalizadas.
 | Ferramenta | Acesso | O que faz |
 | --- | --- | --- |
 | `list_ai_assistants` | read | Cards de assistente de IA: id, título, avatar, abertura, botões iniciais, `isActive`. |
-| `manage_ai_assistant` | write | Cria, atualiza ou exclui um assistente (`personality`, `instructions`, `collectionId`, `isActive`, captura de leads) ou altera as configurações globais (`op: "settings"`). |
+| `manage_ai_assistant` | write | Cria, atualiza ou exclui um assistente (`personality`, `instructions`, `collectionId`, `isActive`, captura de leads) ou altera as configurações globais (`op: "settings"`, inclusive `aiAskPlaceholder`, o texto da barra de pergunta). |
 | `get_onboarding_brief` | read | Durante o onboarding guiado: as respostas já dadas e o roteiro da entrevista no idioma do dono. |
 | `propose_onboarding_bio` | write | Durante o onboarding guiado: salva a proposta no rascunho. A pessoa revisa e publica no Linkzee. |
 | `get_bio_playbook` | read | O padrão de qualidade do Linkzee para uma bio, o plano atual e os guias de campos (`toolGuide`: design, links, agenda). |

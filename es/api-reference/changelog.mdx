@@ -7,6 +7,33 @@ description: "Cambios en la API pública y en MCP que importan a quienes integra
 Esta página lista los cambios en el contrato de la API y en las herramientas MCP que
 pueden afectar una integración. Cada entrada indica qué cambió y qué hacer.
 
+<Update label="Diciembre de 2026" description="Funciones opcionales de la bio: etiqueta, título sobre la foto y texto de apoyo" tags={["API", "MCP"]}>
+
+### Novedades
+
+- **`badge`** y **`showTitleOnMedia`** en `POST /v1/links`,
+  `PATCH /v1/links/{id}`, `create_link` y `update_link`: una etiqueta corta en
+  la tarjeta de medios (hasta 18 caracteres, sin emojis de color) y el título
+  sobre la foto. Consulta [Links](/es/your-page/links).
+- **`showBlockTitle`** (Galería en el diseño `carousel`) e **`introText`**
+  (Galería en el diseño `carousel` o `reel`, hasta 160 caracteres) en las
+  mismas rutas y herramientas, y en `set_block_media`.
+- **`showDescription`** en `POST`/`PATCH /v1/collections` y
+  `manage_collection`: muestra la `description` de la colección debajo de su
+  título. Apagado, la descripción queda privada.
+- **`aiAskPlaceholder`** en `PATCH /v1/store` y `manage_ai_assistant`
+  (`op: "settings"`): el texto de la barra de preguntas, hasta 40 caracteres.
+  Vacío usa el texto predeterminado en el idioma del visitante.
+- Los campos nuevos vuelven en las respuestas de links, colecciones y tienda.
+
+Nada es obligatorio. Todos los campos nuevos empiezan apagados o vacíos, así
+que las páginas se ven igual hasta que el dueño active algo. Los textos se
+limpian (los saltos de línea y los espacios repetidos se vuelven un espacio, se
+quitan los caracteres invisibles), y un valor por encima del límite devuelve
+`400` con el mensaje traducido.
+
+</Update>
+
 <Update label="Noviembre de 2026" description="Varios servicios por cita y el tiempo entre citas" tags={["API", "MCP"]}>
 
 ### Novedades

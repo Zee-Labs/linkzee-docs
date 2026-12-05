@@ -103,7 +103,7 @@ curl -X GET \
 | Cabeçalho | `headerLayout`, `titleStyle`, `logoUrl`, `bannerUrl`, `headerSettings` (`heroMedia`, `heroAvatar`, `shapeId`, `shapeColor`, `wordmarkUrl`, `heroPhotoUrl`, `cutoutUrl`, `heroVideo`) |
 | Redes sociais | `social`, `whatsapp`, `socialsPosition`, `socialOrder`, `socialCards` |
 | Vitrine e cards | `vitrineEnabled`, `vitrineStyle`, `gridDensity`, `vitrineLayout`, `vitrinePhotoFit`, `mapAddress`, `mapTheme`, `mapLayout`, `openingHours`, `servicesEnabled`, `packagesEnabled`, `instagramEnabled`, `googleReviewEnabled`, `googleReviewUrl`, `reviewsBlock` |
-| Assistente de IA | `aiAssistantTone`, `aiEmoji` |
+| Assistente de IA | `aiAssistantTone`, `aiEmoji`, `aiAskPlaceholder` |
 | Gorjetas PIX | `tips` como resumo: `enabled`, `pixKeyType`, `pixKeyPreview` (últimos 4 caracteres), `recipientName`. Nunca a chave. |
 | Agenda | Configurações de `agenda` (sem dados pessoais). |
 | Webhook de leads | `leadWebhook` só com `host` e `enabled`. Nunca o caminho nem o segredo de assinatura. |
@@ -178,6 +178,7 @@ Todos os campos são opcionais; envie só o que quiser alterar.
 | `pixels` | object | Ids dos pixels de rastreamento: `metaPixelId`, `tiktokPixelId`, `gaMeasurementId`. |
 | `capiToken` | string | Token da Conversion API da Meta. Enviado em texto puro, guardado criptografado. Vazio significa "manter o atual". |
 | `isActive` | boolean | Se a página pública está no ar. `false` a oculta. |
+| `aiAskPlaceholder` | string | Texto da barra da página que abre o assistente de IA (máx. 40 caracteres). Um texto só para todos os idiomas. `""` volta ao texto padrão no idioma do visitante. Acima do limite, `400`. |
 
 ### Herança do tema
 

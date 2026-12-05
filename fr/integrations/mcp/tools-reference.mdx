@@ -112,12 +112,12 @@ palette du thème ; le reste continue de suivre le thème. Les couleurs identiqu
 | `list_links` | read | Tous les liens et blocs de médias, y compris ceux masqués, programmés et inachevés. Chaque élément indique `published` et, lorsqu'il vaut `false`, un `reason` : `hidden`, `scheduled`, `missing_destination`, `missing_photos`, `pending_video` ou `failed_video`. Les éléments de médias portent `slot`, `type` et `status` (`ready`, `pending` ou `failed`). |
 | `list_collections` | read | Groupes de liens : id, nom, emoji, description, `isActive`, ordre. |
 | `get_content_tree` | read | L'arborescence de la zone des liens dans l'ordre de la page, au format exact qu'accepte `reorder_content`, avec les cartes spéciales sous la forme `{ "type": "section", "key": "..." }`. |
-| `create_link` | write | Ajoute un lien ou un bloc de médias. Accepte `thumbnail`, `isActive`, `isFeatured`, `highlightFx`, `emphasis`, une fenêtre de programmation (ISO 8601 avec décalage) et les champs de bloc. `idempotencyKey` facultatif. |
-| `update_link` | write | Modifie uniquement les champs envoyés. `mediaItems` est la liste complète ; omettre un emplacement vidéo nécessite `confirmRemoveVideos: true`. |
+| `create_link` | write | Ajoute un lien ou un bloc de médias. Accepte `thumbnail`, `isActive`, `isFeatured`, `highlightFx`, `emphasis`, une fenêtre de programmation (ISO 8601 avec décalage), les champs de bloc et les champs facultatifs `badge`, `showTitleOnMedia`, `showBlockTitle` et `introText`. `idempotencyKey` facultatif. |
+| `update_link` | write | Modifie uniquement les champs envoyés. `mediaItems` est la liste complète ; omettre un emplacement vidéo nécessite `confirmRemoveVideos: true`. Accepte les quatre mêmes champs facultatifs que `create_link`. |
 | `delete_link` | write | Supprime un lien (`confirm: true`). |
-| `set_block_media` | write | Définit la liste complète des éléments d'un bloc Avant/Après ou Galerie : photos, vidéos (galerie Reel uniquement), libellés et boutons. Les nouveaux fichiers nécessitent `mediaConsent: true`. |
+| `set_block_media` | write | Définit la liste complète des éléments d'un bloc Avant/Après ou Galerie : photos, vidéos (galerie Reel uniquement), libellés et boutons. Les nouveaux fichiers nécessitent `mediaConsent: true`. Accepte aussi `showBlockTitle` (carrousel uniquement) et `introText` (carrousel ou Reel). |
 | `set_link_media` | write | Couverture d'une carte de lien : `image`, `embed` (YouTube, Vimeo, TikTok, Spotify ou Panda), `video` (uniquement un `uploadId`, plus une affiche) ou `none`. |
-| `manage_collection` | write | Crée, met à jour ou supprime un groupe de liens (`description`, `isActive`). |
+| `manage_collection` | write | Crée, met à jour ou supprime un groupe de liens (`description`, `showDescription`, `isActive`). |
 | `reorder_content` | write | Réordonne les liens, les collections, les assistants IA et les cartes spéciales. Les éléments omis gardent leur place. |
 
 ## Produits et catégories
@@ -154,7 +154,7 @@ palette du thème ; le reste continue de suivre le thème. Les couleurs identiqu
 | Outil | Accès | Ce qu'il fait |
 | --- | --- | --- |
 | `list_ai_assistants` | read | Cartes d'assistant IA : id, titre, avatar, message d'ouverture, boutons de démarrage, `isActive`. |
-| `manage_ai_assistant` | write | Crée, met à jour ou supprime un assistant (`personality`, `instructions`, `collectionId`, `isActive`, capture de leads) ou modifie les réglages globaux (`op: "settings"`). |
+| `manage_ai_assistant` | write | Crée, met à jour ou supprime un assistant (`personality`, `instructions`, `collectionId`, `isActive`, capture de leads) ou modifie les réglages globaux (`op: "settings"`, y compris `aiAskPlaceholder`, le texte de la barre de question). |
 | `get_onboarding_brief` | read | Pendant l'onboarding guidé : les réponses déjà données et le script d'entretien dans la langue du propriétaire. |
 | `propose_onboarding_bio` | write | Pendant l'onboarding guidé : enregistre la proposition dans le brouillon. La personne la vérifie et la publie sur Linkzee. |
 | `get_bio_playbook` | read | Le standard de qualité Linkzee pour une bio, l'offre actuelle et les guides par domaine (`toolGuide` : design, liens, agenda). |

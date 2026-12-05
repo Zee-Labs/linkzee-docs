@@ -117,6 +117,10 @@ curl -X POST \
 | `posterUrl` | string | No | Poster of a video cover, a Linkzee CDN URL. |
 | `caption` | string | No | Visible caption of a media card (max 160). The `title` stays the internal name. |
 | `subtitle` | string | No | Subtitle of a results section (media blocks). |
+| `badge` | string | No | Media cards (`image`, `video` or `embed`, not Spotify): short tag in the top left corner, shown in capital letters. Up to 18 characters. Colored emoji are refused; simple symbols such as ★ pass. `""` removes it. |
+| `showTitleOnMedia` | boolean | No | Media cards: shows the `title` large over the media, with the `caption` below it. Needs a title. Defaults to `false`. |
+| `showBlockTitle` | boolean | No | `gallery` with `galleryLayout: "carousel"` only: shows the block title as a section heading. Defaults to `false`. |
+| `introText` | string | No | `gallery` in the `carousel` or `reel` layout: supporting text right below the block title. Up to 160 characters. `""` removes it. |
 | `mediaConsent` | boolean | No | Media blocks: confirms you have permission from the people photographed. Required before photos are saved; stored as `mediaConsentAt`. |
 | `scheduledStartAt` | string \| null | No | Instant from which the link appears, ISO 8601 **with the offset**, for example `2026-11-27T00:00:00-03:00` or `2026-11-27T03:00:00Z`. `null` clears it. |
 | `scheduledEndAt` | string \| null | No | Instant at which the link disappears, same format. Must be after `scheduledStartAt`. `null` clears it. Both `null` means always visible. |
@@ -126,6 +130,16 @@ A card cover of type `image` is uploaded with `POST /v1/uploads/image`
 (`kind=linkMedia`) and the returned URL goes in `mediaUrl`. A **card video**
 (`mediaType: "video"`) cannot come from an outside URL: it is sent only through
 an upload link and the MCP tool `set_link_media`.
+</Note>
+
+<Note>
+`badge`, `showTitleOnMedia`, `showBlockTitle` and `introText` start empty or
+`false` and come back in the link responses. Text is cleaned before it is
+saved: line breaks and repeated spaces become one space, and invisible
+characters are removed. Over the limit, the API returns `400` with a translated
+message. `before_after` blocks and the `strip` layout don't use
+`showBlockTitle` or `introText`, so the API clears them. Changing
+`galleryLayout` clears what no longer applies.
 </Note>
 
 #### Response
@@ -204,6 +218,10 @@ curl -X PATCH \
 | `posterUrl` | string | No | New video poster. |
 | `caption` | string | No | Visible caption of a media card (max 160). |
 | `subtitle` | string | No | Subtitle of a results section. |
+| `badge` | string | No | Tag of a media card, up to 18 characters, no colored emoji. `""` removes it. |
+| `showTitleOnMedia` | boolean | No | Show or hide the title over the media of the card. |
+| `showBlockTitle` | boolean | No | `carousel` gallery: show or hide the block title as a section heading. |
+| `introText` | string | No | `carousel` or `reel` gallery: supporting text under the block title (max 160). `""` removes it. |
 | `mediaItems` | array | No | Media blocks: the **full** item list (it replaces the saved one). See below. |
 | `mediaLabels` | object | No | `before_after`: `{ "before": "", "after": "" }` labels (max 24 each). Empty means the localized default. |
 | `mediaStartPct` | integer | No | `before_after`: where the draggable edge starts, as a percentage of the width from the left (10 to 90, default 50). |
@@ -402,6 +420,7 @@ curl -X POST \
 | `slug` | string | No | URL friendly identifier, up to 60 characters. Derived from `name` when omitted. |
 | `emoji` | string | No | An emoji shown next to the name. Up to 16 characters. |
 | `description` | string | No | Short description. Up to 280 characters. |
+| `showDescription` | boolean | No | Shows `description` under the collection title on your page. Defaults to `false`: the description stays private and never goes out in a public response. Returned in the collection responses. |
 | `isActive` | boolean | No | Whether the collection is visible. Defaults to `true`. |
 | `order` | integer | No | Display position. |
 
@@ -452,6 +471,7 @@ curl -X PATCH \
 | `slug` | string | No | New slug, up to 60 characters. |
 | `emoji` | string | No | New emoji. Up to 16 characters. |
 | `description` | string | No | New description. Up to 280 characters. |
+| `showDescription` | boolean | No | Show or hide `description` on your page. Off, the description stays private. |
 | `isActive` | boolean | No | Show or hide the collection. |
 | `order` | integer | No | New display position. |
 

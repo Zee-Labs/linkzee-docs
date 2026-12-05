@@ -109,12 +109,12 @@ you want to list the customized sections yourself.
 | `list_links` | read | Every link and media block, including hidden, scheduled and unfinished ones. Each item says `published` and, when `false`, a `reason`: `hidden`, `scheduled`, `missing_destination`, `missing_photos`, `pending_video` or `failed_video`. Media items carry `slot`, `type` and `status` (`ready`, `pending` or `failed`). |
 | `list_collections` | read | Link groups: id, name, emoji, description, `isActive`, order. |
 | `get_content_tree` | read | The links zone tree in page order, in the exact format `reorder_content` accepts, with special cards as `{ "type": "section", "key": "..." }`. |
-| `create_link` | write | Adds a link or a media block. Accepts `thumbnail`, `isActive`, `isFeatured`, `highlightFx`, `emphasis`, a schedule window (ISO 8601 with offset) and the block fields. Optional `idempotencyKey`. |
-| `update_link` | write | Changes only the fields sent. `mediaItems` is the full list; leaving out a video slot needs `confirmRemoveVideos: true`. |
+| `create_link` | write | Adds a link or a media block. Accepts `thumbnail`, `isActive`, `isFeatured`, `highlightFx`, `emphasis`, a schedule window (ISO 8601 with offset), the block fields and the optional `badge`, `showTitleOnMedia`, `showBlockTitle` and `introText`. Optional `idempotencyKey`. |
+| `update_link` | write | Changes only the fields sent. `mediaItems` is the full list; leaving out a video slot needs `confirmRemoveVideos: true`. Accepts the same four optional fields as `create_link`. |
 | `delete_link` | write | Deletes a link (`confirm: true`). |
-| `set_block_media` | write | Sets the full list of items of a Before and After or Gallery block: photos, videos (Reel gallery only), labels and buttons. New files need `mediaConsent: true`. |
+| `set_block_media` | write | Sets the full list of items of a Before and After or Gallery block: photos, videos (Reel gallery only), labels and buttons. New files need `mediaConsent: true`. Also accepts `showBlockTitle` (carousel only) and `introText` (carousel or Reel). |
 | `set_link_media` | write | Cover of a link card: `image`, `embed` (YouTube, Vimeo, TikTok, Spotify or Panda), `video` (only an `uploadId`, plus a poster) or `none`. |
-| `manage_collection` | write | Creates, updates or deletes a link group (`description`, `isActive`). |
+| `manage_collection` | write | Creates, updates or deletes a link group (`description`, `showDescription`, `isActive`). |
 | `reorder_content` | write | Reorders links, collections, AI assistants and special cards. Items left out keep their place. |
 
 ## Products and categories
@@ -151,7 +151,7 @@ you want to list the customized sections yourself.
 | Tool | Access | What it does |
 | --- | --- | --- |
 | `list_ai_assistants` | read | AI assistant cards: id, title, avatar, opening, starter buttons, `isActive`. |
-| `manage_ai_assistant` | write | Creates, updates or deletes an assistant (`personality`, `instructions`, `collectionId`, `isActive`, lead capture) or changes the global settings (`op: "settings"`). |
+| `manage_ai_assistant` | write | Creates, updates or deletes an assistant (`personality`, `instructions`, `collectionId`, `isActive`, lead capture) or changes the global settings (`op: "settings"`, including `aiAskPlaceholder`, the ask bar text). |
 | `get_onboarding_brief` | read | During guided onboarding: the answers already given and the interview script in the owner language. |
 | `propose_onboarding_bio` | write | During guided onboarding: saves the proposal to the draft. The person reviews and publishes it in Linkzee. |
 | `get_bio_playbook` | read | The Linkzee quality standard for a bio, the current plan and the field guides (`toolGuide`: design, links, agenda). |

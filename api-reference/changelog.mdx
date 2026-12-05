@@ -7,6 +7,32 @@ description: "Changes to the public API and to MCP that matter to integrators."
 This page lists the changes to the API contract and to the MCP tools that can
 affect an integration. Each entry says what changed and what to do.
 
+<Update label="December 2026" description="Optional bio features: tag, title over the photo and supporting text" tags={["API", "MCP"]}>
+
+### New
+
+- **`badge`** and **`showTitleOnMedia`** on `POST /v1/links`,
+  `PATCH /v1/links/{id}`, `create_link` and `update_link`: a short tag on a
+  media card (up to 18 characters, no colored emoji) and the title over the
+  photo. See [Links](/your-page/links).
+- **`showBlockTitle`** (Gallery in the `carousel` layout) and **`introText`**
+  (Gallery in the `carousel` or `reel` layout, up to 160 characters) on the
+  same routes and tools, and on `set_block_media`.
+- **`showDescription`** on `POST`/`PATCH /v1/collections` and
+  `manage_collection`: shows the collection `description` under its title.
+  Off, the description stays private.
+- **`aiAskPlaceholder`** on `PATCH /v1/store` and `manage_ai_assistant`
+  (`op: "settings"`): the text of the ask bar, up to 40 characters. Empty means
+  the default text in the visitor's language.
+- The new fields come back in the link, collection and store responses.
+
+Nothing is required. Every new field starts off or empty, so pages look the
+same until the owner turns something on. Text is cleaned (line breaks and
+repeated spaces become one space, invisible characters are removed), and a
+value over the limit returns `400` with a translated message.
+
+</Update>
+
 <Update label="November 2026" description="Several services per booking and the time between appointments" tags={["API", "MCP"]}>
 
 ### New
